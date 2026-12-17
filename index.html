@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Xmas Party 英文測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#dff2ff; --bg2:#fff3d9; --card:#ffffff; --card2:#fffaf0;
+    --ink:#1e3d2a; --muted:#5d7264; --red:#d92b2b; --red-dark:#b01e24;
+    --green:#177245; --green-soft:#e2f4e7; --gold:#f2b705; --gold-soft:#fff1c2;
+    --line:#f0dcc0; --opt:#fffdf7; --opt-line:#ecd9b8;
+    --shadow:0 14px 34px rgba(30,80,50,.16);
+    --t1:#f7c948; --t2:#d97706;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg1:#082a1e; --bg2:#0d3a28; --card:#123c2a; --card2:#16452f;
+      --ink:#f4fff7; --muted:#b9d6c2; --red:#ff5a52; --red-dark:#e23b35;
+      --green:#3ecf7f; --green-soft:#173f2a; --gold:#ffd34d; --gold-soft:#3a3312;
+      --line:#24573d; --opt:#0f3524; --opt-line:#2a6547;
+      --shadow:0 14px 34px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif;
+    background:linear-gradient(180deg,var(--bg1),var(--bg2) 70%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  button{font:inherit; cursor:pointer; min-height:48px}
+  img{display:block; max-width:100%}
+  .wrap{max-width:920px; margin:0 auto; padding:0 16px 56px; position:relative; z-index:2}
+
+  /* falling snow */
+  #snow{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden}
+  .flake{position:absolute; top:-24px; color:#fff; opacity:.85; animation:fall linear infinite; text-shadow:0 1px 4px rgba(90,140,190,.45)}
+  @keyframes fall{to{transform:translateY(110vh) translateX(28px) rotate(300deg)}}
+
+  /* garland lights */
+  .garland{display:flex; justify-content:space-between; padding:10px 2px 0; position:relative; z-index:2}
+  .garland i{width:13px;height:13px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%; display:block; animation:twinkle 1.6s ease-in-out infinite alternate; box-shadow:0 0 10px 2px currentColor}
+  .garland i:nth-child(5n+1){background:#ff4d4d;color:#ff4d4d}
+  .garland i:nth-child(5n+2){background:#ffd34d;color:#ffd34d;animation-delay:.3s}
+  .garland i:nth-child(5n+3){background:#3ecf7f;color:#3ecf7f;animation-delay:.6s}
+  .garland i:nth-child(5n+4){background:#4db2ff;color:#4db2ff;animation-delay:.9s}
+  .garland i:nth-child(5n){background:#ff8ac2;color:#ff8ac2;animation-delay:1.2s}
+  @keyframes twinkle{from{opacity:.45; transform:scale(.85)}to{opacity:1; transform:scale(1.12)}}
+
+  .card{background:var(--card); border:3px solid var(--line); border-radius:28px; box-shadow:var(--shadow); padding:22px}
+  .hidden{display:none !important}
+
+  /* ---------- start ---------- */
+  .hero{text-align:center; margin-top:14px; padding:26px 22px 30px; position:relative; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:10px; border:3px dashed var(--gold); border-radius:20px; pointer-events:none; opacity:.65}
+  h1{font-size:clamp(2rem,7vw,3.2rem); line-height:1.05; margin:.1em 0 .15em; font-weight:800; color:var(--red)}
+  h1 .green{color:var(--green)}
+  .subtitle{font-size:clamp(1.05rem,3.6vw,1.35rem); font-weight:700; margin:0}
+  .subtitle-zh{color:var(--muted); font-weight:700; margin:4px 0 0}
+  .no-login{display:inline-block; margin:14px auto 0; background:var(--green-soft); color:var(--ink);
+    border:3px solid var(--green); border-radius:999px; padding:8px 20px; font-weight:800;
+    font-size:clamp(.98rem,3.4vw,1.12rem); line-height:1.35}
+  .foods{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:20px auto 6px; max-width:640px}
+  .food{background:var(--card2); border:2px solid var(--line); border-radius:18px; padding:10px 6px 12px}
+  .food img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px}
+  .food b{display:block; margin-top:8px; font-size:.98rem; line-height:1.15}
+  .food span{color:var(--muted); font-size:.85rem; font-weight:700}
+  .how{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px 0 4px}
+  .how div{background:var(--green-soft); border-radius:999px; padding:8px 16px; font-weight:800; display:flex; align-items:center; gap:8px}
+  .how svg{width:22px;height:22px}
+  .name-row{margin:18px auto 0; max-width:420px; text-align:left}
+  .name-row label{font-weight:800; display:block; margin-bottom:6px}
+  .name-row input{width:100%; font:inherit; font-weight:700; padding:12px 16px; border-radius:14px; border:3px solid var(--opt-line); background:var(--opt); color:var(--ink); min-height:52px}
+  .name-row input:focus{outline:3px solid var(--gold); border-color:var(--gold)}
+  .btn-big{
+    display:inline-flex; align-items:center; gap:10px; justify-content:center;
+    background:linear-gradient(180deg,#f0443a,var(--red-dark)); color:#fff; border:none;
+    font-size:1.45rem; font-weight:800; padding:16px 44px; border-radius:999px; margin-top:22px;
+    box-shadow:0 8px 0 #7c1418, 0 16px 26px rgba(180,30,30,.35); transition:transform .12s, box-shadow .12s;
+  }
+  .btn-big:active{transform:translateY(5px); box-shadow:0 3px 0 #7c1418}
+  .btn-big svg{width:26px;height:26px}
+  .score-note{color:var(--muted); font-size:.88rem; font-weight:600; margin:16px auto 0; max-width:560px; line-height:1.5}
+
+  /* ---------- 3-step guide ---------- */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0 2px; position:relative; z-index:2}
+  .step{display:flex; align-items:center; gap:10px; background:var(--card); border:3px solid var(--line);
+    border-radius:18px; padding:10px 14px; font-weight:800; line-height:1.2; color:var(--muted);
+    box-shadow:var(--shadow); transition:border-color .2s, background .2s, color .2s}
+  .step .n{flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    background:#cfd8cf; color:#fff; font-size:1.15rem}
+  .step small{display:block; font-size:.82em; font-weight:700}
+  .step.current{border-color:var(--red); color:var(--ink); background:var(--gold-soft)}
+  .step.current .n{background:var(--red)}
+  .step.done{border-color:var(--green); color:var(--ink)}
+  .step.done .n{background:var(--green)}
+  @media (max-width:700px){
+    .steps{gap:7px}
+    .step{flex-direction:column; text-align:center; gap:6px; padding:10px 6px; font-size:.92rem}
+    .step .n{width:34px; height:34px}
+  }
+
+  /* ---------- step 1: video ---------- */
+  .video-box{max-width:760px; margin:20px auto 0; text-align:center}
+  .video-label{font-size:clamp(1.35rem,5vw,1.8rem); font-weight:800; color:var(--green); margin:0 0 12px; line-height:1.25}
+  .video-label .zh{color:var(--red)}
+  .video-frame{border:4px solid var(--gold); border-radius:24px; overflow:hidden; background:#000;
+    box-shadow:var(--shadow); line-height:0}
+  .video-frame video{width:100%; aspect-ratio:16/9; display:block; background:#000}
+  .video-hint{color:var(--muted); font-weight:700; margin:12px auto 0; max-width:600px; line-height:1.55}
+  .video-done{margin:16px auto 0; max-width:640px; background:var(--green-soft); border:3px solid var(--green);
+    border-radius:20px; padding:16px 20px; font-weight:800; font-size:1.18rem; line-height:1.45}
+  .video-done small{display:block; color:var(--muted); font-size:.86em; margin-bottom:12px}
+  .video-done .btn-big{margin-top:0; font-size:1.22rem; padding:14px 30px}
+  .rewatch-row{display:flex; justify-content:flex-start; margin:0 2px 14px}
+  .btn-rewatch{display:inline-flex; align-items:center; gap:9px; background:var(--card); border:3px solid var(--gold);
+    color:var(--ink); font-weight:800; font-size:1.02rem; padding:9px 20px; border-radius:999px;
+    min-height:52px; box-shadow:var(--shadow)}
+  .btn-rewatch svg{width:24px; height:24px; color:var(--red)}
+  .btn-rewatch:active{transform:translateY(2px)}
+  .flash-head .btn-rewatch{margin-top:14px}
+  .result-actions{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:center; margin-top:8px}
+  .result-actions .btn-big{margin-top:0}
+  .result-actions .btn-rewatch{min-height:62px; font-size:1.12rem; padding:14px 28px}
+
+  /* ---------- rewatch modal ---------- */
+  #videoModal{position:fixed; inset:0; z-index:60; background:rgba(10,40,26,.72);
+    display:grid; place-items:center; padding:16px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  #videoModal.hidden{display:none}
+  .vm-box{width:min(860px,100%); padding:18px}
+  .vm-head{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+  .vm-head b{font-size:clamp(1.2rem,4.6vw,1.6rem); color:var(--green)}
+  .vm-close{margin-left:auto; background:var(--card); border:3px solid var(--opt-line); color:var(--ink);
+    font-weight:800; padding:9px 20px; border-radius:999px; min-height:50px; flex:none}
+  .vm-note{color:var(--muted); font-weight:700; text-align:center; margin:12px 0 2px; line-height:1.5}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; align-items:center; gap:12px; margin:16px 2px 10px}
+  .q-count{font-weight:800; font-size:1.1rem; background:var(--card); border:2px solid var(--line); padding:6px 16px; border-radius:999px; white-space:nowrap}
+  .stars{display:flex; gap:3px; flex:1; justify-content:center}
+  .stars svg{width:24px;height:24px; color:#cfd8cf}
+  .stars svg.on{color:var(--gold); filter:drop-shadow(0 2px 3px rgba(200,150,0,.5))}
+  .sound-btn{width:48px;height:48px;border-radius:50%; border:2px solid var(--line); background:var(--card); color:var(--green); display:grid; place-items:center; flex:none}
+  .sound-btn svg{width:24px;height:24px}
+  .sound-btn.off{color:var(--muted); opacity:.6}
+  .progress{height:16px; background:var(--card); border:2px solid var(--line); border-radius:999px; overflow:hidden; margin-bottom:16px}
+  .progress i{display:block; height:100%; width:0; border-radius:999px; transition:width .5s ease;
+    background:repeating-linear-gradient(45deg,var(--red) 0 16px,#fff 16px 32px)}
+  .q-layout{display:grid; grid-template-columns:300px 1fr; gap:22px; align-items:start}
+  .q-img{border-radius:20px; width:100%; aspect-ratio:1; object-fit:cover; border:3px solid var(--line)}
+  .trio{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+  .trio img{border-radius:14px; aspect-ratio:1; object-fit:cover; border:3px solid var(--line); width:100%}
+  .tag{display:inline-flex; align-items:center; gap:7px; background:var(--gold-soft); color:var(--ink); font-weight:800; padding:5px 14px; border-radius:999px; font-size:.95rem}
+  .tag svg{width:19px;height:19px}
+  h2.q{font-size:clamp(1.55rem,5.4vw,2.15rem); line-height:1.18; margin:12px 0 2px; font-weight:800}
+  .q-zh{color:var(--muted); font-weight:700; margin:0 0 16px}
+  .dish-chip{display:inline-block; background:var(--green-soft); border-radius:12px; padding:6px 14px; font-weight:800; margin-bottom:14px}
+  .dish-chip span{color:var(--muted); font-size:.88em}
+
+  .options{display:grid; gap:12px}
+  .opt{
+    text-align:left; display:flex; align-items:center; gap:14px; width:100%;
+    background:var(--opt); border:3px solid var(--opt-line); border-radius:18px;
+    padding:15px 18px; font-size:clamp(1.05rem,3.8vw,1.28rem); font-weight:700; color:var(--ink);
+    transition:transform .12s, border-color .12s, background .12s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--gold); transform:translateY(-2px)}
+  .opt .letter{flex:none; width:40px;height:40px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#fff; background:var(--green); font-size:1.1rem}
+  .opt:nth-child(2) .letter{background:var(--red)}
+  .opt:nth-child(3) .letter{background:#e8930c}
+  .opt.correct{background:var(--green-soft); border-color:var(--green)}
+  .opt.correct .letter{background:var(--green)}
+  .opt.wrong{opacity:.55; border-color:var(--red)}
+  .opt.wrong .letter{background:var(--red)}
+  .opt:disabled{cursor:default}
+  .opt .mark{margin-left:auto; font-weight:800; font-size:1.3rem; flex:none}
+  .opt.correct .mark{color:var(--green)}
+  .opt.wrong .mark{color:var(--red)}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .shake{animation:shake .35s ease 2}
+
+  /* music toggle bar */
+  .music-row{display:flex; justify-content:flex-end; margin:10px 2px 0; position:relative; z-index:2}
+  .music-btn{display:inline-flex; align-items:center; gap:9px; background:var(--card); border:3px solid var(--line);
+    color:var(--ink); font-weight:800; font-size:1rem; padding:8px 18px; border-radius:999px; box-shadow:var(--shadow)}
+  .music-btn svg{width:22px;height:22px; color:var(--red)}
+  .music-btn .state{background:var(--green); color:#fff; border-radius:999px; padding:1px 12px; font-size:.9rem}
+  .music-btn.off{opacity:.75}
+  .music-btn.off .state{background:#9aa7b4}
+  .music-btn.playing svg{animation:noteBob 1s ease-in-out infinite}
+  @keyframes noteBob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg) translateY(-2px)}}
+
+  /* ingredient checklist (recipe style) */
+  .recipe{background:var(--card2); border:3px dashed var(--gold); border-radius:20px; padding:16px 14px 14px}
+  .recipe-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .recipe-head b{font-size:1.12rem}
+  .recipe-head .picked{margin-left:auto; background:var(--gold-soft); border-radius:999px; padding:3px 14px; font-weight:800; font-size:.95rem}
+  .ing-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .ing{display:flex; align-items:center; gap:10px; text-align:left; width:100%;
+    background:var(--opt); border:3px solid var(--opt-line); border-radius:16px; padding:10px 12px;
+    color:var(--ink); font-weight:800; font-size:1.14rem; line-height:1.15;
+    transition:transform .12s, border-color .12s, background .12s}
+  .ing:hover:not(:disabled){border-color:var(--gold); transform:translateY(-2px)}
+  .ing .box{flex:none; width:30px;height:30px; border-radius:9px; border:3px solid var(--opt-line);
+    display:grid; place-items:center; background:var(--card); color:#fff; font-size:1.05rem; font-weight:800}
+  .ing svg{width:38px;height:38px; flex:none}
+  .ing .ing-img{width:58px;height:58px; flex:none; object-fit:cover; border-radius:13px; border:2px solid var(--line); background:#fff}
+  .ing .mark{margin-left:auto; font-weight:800; font-size:1.25rem; flex:none}
+  .ing.picked{border-color:var(--green); background:var(--green-soft)}
+  .ing.picked .box{background:var(--green); border-color:var(--green)}
+  .ing.right{border-color:var(--green); background:var(--green-soft)}
+  .ing.right .box{background:var(--green); border-color:var(--green)}
+  .ing.right .mark{color:var(--green)}
+  .ing.missed{border-color:var(--gold); background:var(--gold-soft)}
+  .ing.missed .box{border-color:var(--gold); color:#b97e00}
+  .ing.missed .mark{color:#b97e00; font-size:.85rem; white-space:nowrap}
+  .ing.bad{border-color:var(--red); opacity:.75}
+  .ing.bad .box{background:var(--red); border-color:var(--red)}
+  .ing.bad .mark{color:var(--red)}
+  .ing.dim{opacity:.45}
+  .ing:disabled{cursor:default}
+  .recipe-answer{margin-top:14px; background:var(--green-soft); border:3px solid var(--green);
+    border-radius:16px; padding:12px 16px; font-weight:700; line-height:1.55}
+  .recipe-answer b{color:var(--green)}
+  @media (max-width:700px){
+    .ing-grid{grid-template-columns:1fr}
+    .ing svg{width:34px;height:34px}
+    .ing .ing-img{width:50px;height:50px}
+  }
+
+  /* ordering */
+  .order-help{font-weight:700; color:var(--muted); margin:0 0 12px}
+  .slots{display:grid; gap:9px; margin-bottom:16px}
+  .slot{display:flex; align-items:center; gap:12px; min-height:56px; border:3px dashed var(--opt-line); border-radius:16px; padding:7px 12px; background:var(--card2); width:100%; text-align:left; color:var(--ink); font-weight:700; font-size:1.08rem}
+  .slot .num{flex:none; width:36px;height:36px;border-radius:50%; background:var(--gold); color:#5b4300; display:grid; place-items:center; font-weight:800}
+  .slot.filled{border-style:solid; border-color:var(--green); background:var(--green-soft)}
+  .slot .zh{color:var(--muted); font-size:.85em; font-weight:600}
+  .slot .take{margin-left:auto; color:var(--red); font-weight:800; flex:none}
+  .slot:disabled{cursor:default}
+  .pool{display:flex; flex-wrap:wrap; gap:10px}
+  .step-btn{background:var(--opt); border:3px solid var(--opt-line); border-radius:999px; padding:11px 18px; font-weight:800; font-size:1.05rem; color:var(--ink); transition:transform .12s,border-color .12s}
+  .step-btn:hover:not(:disabled){border-color:var(--gold); transform:translateY(-2px)}
+  .step-btn:disabled{opacity:.32; cursor:default}
+  .order-actions{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+  .btn-check{background:linear-gradient(180deg,#22a05e,var(--green)); color:#fff; border:none; font-weight:800; font-size:1.2rem; padding:14px 30px; border-radius:999px; box-shadow:0 6px 0 #0d4d2a}
+  .btn-check:active:not(:disabled){transform:translateY(4px); box-shadow:0 2px 0 #0d4d2a}
+  .btn-check:disabled{opacity:.45; cursor:default}
+  .btn-clear{background:var(--card); border:3px solid var(--opt-line); color:var(--muted); font-weight:800; padding:12px 24px; border-radius:999px}
+
+  .feedback{display:flex; gap:14px; align-items:center; margin-top:20px; padding:16px 18px; border-radius:18px; font-weight:800; font-size:1.12rem; line-height:1.4}
+  .feedback svg{width:44px;height:44px; flex:none}
+  .feedback.good{background:var(--green-soft); border:3px solid var(--green)}
+  .feedback.try{background:var(--gold-soft); border:3px solid var(--gold)}
+  .feedback small{display:block; font-weight:600; color:var(--muted)}
+  .next-row{text-align:right; margin-top:18px}
+  .btn-next{background:linear-gradient(180deg,#f0443a,var(--red-dark)); color:#fff; border:none; font-weight:800; font-size:1.25rem; padding:14px 38px; border-radius:999px; box-shadow:0 6px 0 #7c1418}
+  .btn-next:active{transform:translateY(4px); box-shadow:0 2px 0 #7c1418}
+
+  /* reward overlay */
+  #reward{position:fixed; inset:0; z-index:50; display:grid; place-items:center; pointer-events:none; opacity:0}
+  #reward.show{opacity:1}
+  .reward-inner{text-align:center; position:relative}
+  #reward.show .reward-inner{animation:pop 1.7s ease forwards}
+  @keyframes pop{0%{transform:scale(.3) rotate(-14deg); opacity:0}18%{transform:scale(1.18) rotate(4deg); opacity:1}30%{transform:scale(1) rotate(0)}78%{transform:scale(1.04); opacity:1}100%{transform:scale(1.1) translateY(-26px); opacity:0}}
+  .reward-icon{width:min(190px,44vw); height:min(190px,44vw); margin:0 auto; filter:drop-shadow(0 14px 22px rgba(0,0,0,.28))}
+  .reward-phrase{font-size:clamp(2rem,8vw,3.1rem); font-weight:800; color:var(--red); text-shadow:0 3px 0 #fff,0 6px 18px rgba(0,0,0,.25); margin-top:2px}
+  .burst{position:absolute; left:50%; top:38%; width:0; height:0}
+  .burst i{position:absolute; font-style:normal; animation:burst 1.15s ease-out forwards}
+  @keyframes burst{from{transform:translate(-50%,-50%) scale(.4); opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(160deg); opacity:0}}
+
+  /* ---------- result ---------- */
+  .cert{margin-top:16px; text-align:center; padding:34px 24px 30px; position:relative; overflow:hidden;
+    background:linear-gradient(180deg,var(--card),var(--card2))}
+  .cert::before{content:""; position:absolute; inset:12px; border:4px double var(--gold); border-radius:20px; pointer-events:none}
+  .cert .holly{position:absolute; width:74px; height:74px; opacity:.95}
+  .holly.tl{top:16px;left:16px}.holly.tr{top:16px;right:16px;transform:scaleX(-1)}
+  .cert h2{font-size:clamp(1.7rem,6vw,2.5rem); margin:0; color:var(--green); font-weight:800; padding:0 52px}
+  .cert .for{color:var(--muted); font-weight:700; margin:6px 0 0}
+  .cert .who{font-size:clamp(1.5rem,5.5vw,2.1rem); font-weight:800; color:var(--red); margin:2px 0 0; min-height:1.2em}
+  .trophy{width:min(230px,56vw); margin:10px auto 2px; animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-11px) rotate(1.5deg)}}
+  .tier{font-size:clamp(1.6rem,6vw,2.3rem); font-weight:800; margin:4px 0 0}
+  .score{font-size:clamp(2.6rem,11vw,4.2rem); font-weight:800; line-height:1; margin:8px 0 0; color:var(--red)}
+  .score small{font-size:.42em; color:var(--muted)}
+  .cheer{font-size:1.22rem; font-weight:800; margin:12px auto 0; max-width:520px; line-height:1.45}
+  .cheer small{display:block; color:var(--muted); font-size:.85em; font-weight:700}
+  .review{max-width:640px; margin:24px auto 0; text-align:left; display:grid; gap:9px}
+  .review div{display:flex; gap:12px; align-items:center; background:var(--opt); border:2px solid var(--line); border-radius:14px; padding:10px 16px; font-weight:700}
+  .review .rq{flex:none; width:38px;height:38px;border-radius:50%; display:grid;place-items:center; color:#fff; font-weight:800; background:var(--green)}
+  .review .rq.part{background:#e8930c}.review .rq.zero{background:#b8b8b8}
+  .review .pts{margin-left:auto; font-weight:800; white-space:nowrap}
+  .review small{display:block; color:var(--muted); font-weight:600}
+
+  /* ---------- flashcards ---------- */
+  .home-choices{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:22px}
+  .home-choices .btn-big{margin-top:0; font-size:1.28rem; padding:16px 30px}
+  .btn-flash{background:linear-gradient(180deg,#22a05e,var(--green)) !important; box-shadow:0 8px 0 #0d4d2a, 0 16px 26px rgba(23,114,69,.35) !important}
+  .btn-flash:active{box-shadow:0 3px 0 #0d4d2a !important}
+  .flash-head{text-align:center; margin-top:16px}
+  .flash-head h2{font-size:clamp(1.7rem,6vw,2.4rem); margin:0; color:var(--green); font-weight:800}
+  .flash-head p{color:var(--muted); font-weight:700; margin:4px 0 0}
+  .flash-progress{max-width:620px; margin:16px auto 0}
+  .flash-count{text-align:center; font-weight:800; font-size:1.1rem; margin:10px 0 0}
+  .flash-scene{max-width:620px; margin:14px auto 0; perspective:1400px}
+  .flash-card{position:relative; width:100%; height:min(460px,68vh); min-height:360px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; background:none; border:none; padding:0; color:var(--ink)}
+  .flash-inner{position:absolute; inset:0; transition:transform .55s cubic-bezier(.4,.1,.3,1.25); transform-style:preserve-3d}
+  .flash-card.flipped .flash-inner{transform:rotateY(180deg)}
+  .flash-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:linear-gradient(180deg,var(--card),var(--card2)); border:4px solid var(--gold); border-radius:30px;
+    box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:26px 22px; text-align:center; overflow:hidden}
+  .flash-face::before{content:""; position:absolute; inset:10px; border:3px dashed var(--line); border-radius:22px; pointer-events:none}
+  .flash-back{transform:rotateY(180deg); border-color:var(--green)}
+  .flash-face img{width:min(300px,64vw); aspect-ratio:1; object-fit:cover; border-radius:22px; border:3px solid var(--line); background:#fff}
+  .flash-back img{width:min(205px,46vw)}
+  .flash-face .big-icon{width:min(200px,44vw); height:min(200px,44vw)}
+  .flash-word{font-size:clamp(2rem,7.5vw,3.1rem); font-weight:800; line-height:1.08; margin:16px 0 0; color:var(--red)}
+  .flash-back .flash-word{font-size:clamp(1.7rem,6vw,2.4rem)}
+  .flash-zh{font-size:clamp(1.5rem,5.5vw,2.1rem); font-weight:900; margin:8px 0 0}
+  .flash-example{font-size:clamp(1.25rem,4.6vw,1.7rem); font-weight:800; color:var(--green); margin:16px 0 0;
+    background:var(--green-soft); border-radius:16px; padding:12px 20px; line-height:1.35}
+  .flash-tap{color:var(--muted); font-weight:800; margin:16px 0 0; font-size:1.02rem}
+  .flash-controls{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:20px auto 0; max-width:720px}
+  .btn-nav{background:var(--card); border:3px solid var(--opt-line); color:var(--ink); font-weight:800;
+    font-size:1.15rem; padding:13px 26px; border-radius:999px; min-height:56px; box-shadow:var(--shadow)}
+  .btn-nav:active{transform:translateY(2px)}
+  .btn-listen{display:inline-flex; align-items:center; gap:10px; background:linear-gradient(180deg,#ffb020,#e8930c);
+    color:#fff; border:none; font-weight:800; font-size:1.2rem; padding:13px 30px; border-radius:999px;
+    min-height:56px; box-shadow:0 6px 0 #a86500}
+  .btn-listen:active{transform:translateY(4px); box-shadow:0 2px 0 #a86500}
+  .btn-listen svg{width:26px;height:26px}
+  .btn-listen.playing{background:linear-gradient(180deg,#2e9e5b,var(--green)); box-shadow:0 6px 0 #0d4d2a}
+  .btn-listen.playing svg{animation:voicePulse .45s ease-in-out infinite alternate}
+  .btn-listen.loading{opacity:.75}
+  @keyframes voicePulse{from{transform:scale(1)} to{transform:scale(1.3)}}
+  .voice-hint{max-width:620px; margin:14px auto 0; text-align:center; font-weight:800; font-size:1.05rem;
+    color:var(--red); background:var(--card); border:3px dashed var(--red); border-radius:16px; padding:10px 16px}
+  .flash-choice{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:26px auto 6px; max-width:760px}
+  .flash-choice .btn-big{margin-top:0; font-size:1.3rem; padding:16px 32px}
+  .flash-done{text-align:center; margin:22px auto 0; max-width:620px; background:var(--green-soft);
+    border:3px solid var(--green); border-radius:20px; padding:16px 20px; font-weight:800; font-size:1.2rem; line-height:1.45}
+  .flash-done small{display:block; color:var(--muted); font-size:.85em}
+
+  /* ---------- listening questions ---------- */
+  .listen-box{text-align:center; background:var(--gold-soft); border:3px dashed var(--gold);
+    border-radius:20px; padding:18px 16px; margin-bottom:16px}
+  .listen-box p{margin:10px 0 0; font-weight:800; color:var(--muted)}
+  .listen-box .btn-listen{font-size:1.35rem; padding:16px 38px; min-height:64px}
+  .opt .thumb{width:64px;height:64px; border-radius:14px; object-fit:cover; flex:none; border:2px solid var(--line)}
+  .opt .thumb-icon{width:58px;height:58px; flex:none}
+
+  /* ---------- certificate photo ---------- */
+  .photo-actions{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:26px auto 0; max-width:680px}
+  .btn-photo{display:inline-flex; align-items:center; gap:10px; background:linear-gradient(180deg,#22a05e,var(--green));
+    color:#fff; border:none; font-weight:800; font-size:1.3rem; padding:16px 34px; border-radius:999px;
+    min-height:62px; box-shadow:0 7px 0 #0d4d2a}
+  .btn-photo:active{transform:translateY(4px); box-shadow:0 3px 0 #0d4d2a}
+  .btn-photo svg{width:28px;height:28px}
+  .btn-download{display:inline-flex; align-items:center; gap:10px; background:var(--card); border:3px solid var(--gold);
+    color:var(--ink); font-weight:800; font-size:1.15rem; padding:14px 28px; border-radius:999px; min-height:62px;
+    text-decoration:none}
+  .btn-download svg{width:24px;height:24px; color:#e8930c}
+  .privacy-note{color:var(--muted); font-size:.92rem; font-weight:700; margin:12px auto 0; max-width:560px; line-height:1.5}
+  .photo-stage{position:relative; max-width:760px; margin:20px auto 0; aspect-ratio:4/3; border-radius:24px;
+    overflow:hidden; background:#123; box-shadow:var(--shadow)}
+  .photo-stage video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scaleX(-1)}
+  .photo-frame{position:absolute; inset:0; pointer-events:none; border:10px solid var(--gold); border-radius:24px;
+    box-shadow:inset 0 0 0 4px var(--red)}
+  .photo-frame .pf-top{position:absolute; top:0; left:0; right:0; text-align:center; padding:12px 60px 26px;
+    background:linear-gradient(180deg,rgba(176,30,36,.88),rgba(176,30,36,0)); color:#fff;
+    font-weight:800; font-size:clamp(1.3rem,4.6vw,2rem); text-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .photo-frame .pf-holly{position:absolute; width:64px; height:64px; top:8px}
+  .photo-frame .pf-holly.l{left:10px}.photo-frame .pf-holly.r{right:10px; transform:scaleX(-1)}
+  .photo-frame .pf-bottom{position:absolute; left:14px; right:14px; bottom:14px; background:rgba(255,250,240,.94);
+    border:3px solid var(--gold); border-radius:18px; padding:10px 16px; text-align:center; color:#1e3d2a}
+  .photo-frame .pf-bottom b{display:block; font-size:clamp(1.25rem,4.4vw,1.8rem); line-height:1.15; color:#b01e24}
+  .photo-frame .pf-bottom span{font-weight:800; font-size:clamp(1rem,3.6vw,1.3rem)}
+  .photo-controls{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:18px auto 0}
+  .btn-shutter{display:inline-flex; align-items:center; gap:12px; background:linear-gradient(180deg,#f0443a,var(--red-dark));
+    color:#fff; border:none; font-weight:800; font-size:1.45rem; padding:16px 44px; border-radius:999px;
+    min-height:68px; box-shadow:0 7px 0 #7c1418}
+  .btn-shutter:active{transform:translateY(4px); box-shadow:0 3px 0 #7c1418}
+  .btn-shutter svg{width:30px;height:30px}
+  .photo-msg{max-width:620px; margin:18px auto 0; background:var(--gold-soft); border:3px solid var(--gold);
+    border-radius:18px; padding:14px 18px; font-weight:800; line-height:1.55}
+  .photo-result{max-width:760px; margin:20px auto 0}
+  .photo-result img{width:100%; border-radius:20px; border:4px solid var(--gold); box-shadow:var(--shadow)}
+  .photo-result p{font-weight:800; margin:14px 0 0; line-height:1.55}
+  .photo-result .photo-controls{margin-top:14px}
+
+  @media (max-width:700px){
+    .card{padding:18px 16px; border-radius:24px}
+    .q-layout{grid-template-columns:1fr; gap:16px}
+    .q-img{aspect-ratio:4/3}
+    .foods{gap:8px}
+    .food b{font-size:.82rem}
+    .quiz-top{gap:8px}
+    .q-count{font-size:.95rem; padding:5px 11px}
+    .stars{gap:1px}
+    .stars svg{width:17px;height:17px}
+    .sound-btn{width:44px;height:44px}
+    .cert .holly{width:52px;height:52px}
+    .next-row{text-align:center}
+    .btn-next{width:100%}
+    .order-actions .btn-check{flex:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flake,.garland i,.trophy{animation:none !important}
+    #reward.show .reward-inner{animation:none; opacity:1}
+    .burst i{animation:none; opacity:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- kawaii SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 100 100">
+      <path d="M50 6 L62 38 L96 39 L69 60 L79 93 L50 74 L21 93 L31 60 L4 39 L38 38 Z" fill="#ffd34d" stroke="#e8930c" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="42" cy="52" r="3.4" fill="#7a4a00"/><circle cx="58" cy="52" r="3.4" fill="#7a4a00"/>
+      <path d="M43 61 Q50 67 57 61" fill="none" stroke="#7a4a00" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="35" cy="59" r="4.6" fill="#ffb3b3"/><circle cx="65" cy="59" r="4.6" fill="#ffb3b3"/>
+    </symbol>
+    <symbol id="i-tree" viewBox="0 0 100 100">
+      <path d="M50 4 L63 26 L56 26 L72 48 L63 48 L80 72 L20 72 L37 48 L28 48 L44 26 L37 26 Z" fill="#2e9e5b" stroke="#177245" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="44" y="72" width="12" height="14" rx="3" fill="#a9713d"/>
+      <circle cx="50" cy="34" r="5" fill="#ff4d4d"/><circle cx="40" cy="52" r="5" fill="#ffd34d"/><circle cx="60" cy="52" r="5" fill="#4db2ff"/><circle cx="50" cy="64" r="5" fill="#ff8ac2"/>
+      <path d="M50 0 l2.6 5.4 5.9.8 -4.3 4.1 1 5.8 -5.2-2.8 -5.2 2.8 1-5.8 -4.3-4.1 5.9-.8Z" fill="#ffd34d"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 100 100">
+      <rect x="16" y="40" width="68" height="48" rx="7" fill="#e23b35" stroke="#b01e24" stroke-width="4"/>
+      <rect x="11" y="28" width="78" height="16" rx="7" fill="#ff5a52" stroke="#b01e24" stroke-width="4"/>
+      <rect x="44" y="28" width="12" height="60" fill="#ffd34d"/>
+      <path d="M50 28 C34 8 16 16 24 26 C30 33 44 30 50 28 C56 30 70 33 76 26 C84 16 66 8 50 28Z" fill="#ffd34d" stroke="#e8930c" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="34" cy="62" r="3.2" fill="#fff"/><circle cx="66" cy="62" r="3.2" fill="#fff"/>
+      <path d="M42 70 Q50 76 58 70" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-snowman" viewBox="0 0 100 100">
+      <circle cx="50" cy="70" r="24" fill="#fff" stroke="#bcd9ea" stroke-width="4"/>
+      <circle cx="50" cy="36" r="19" fill="#fff" stroke="#bcd9ea" stroke-width="4"/>
+      <path d="M33 30 Q50 12 67 30 L67 24 Q50 8 33 24Z" fill="#e23b35"/>
+      <rect x="31" y="28" width="38" height="8" rx="4" fill="#ff5a52"/>
+      <circle cx="68" cy="16" r="6" fill="#fff" stroke="#bcd9ea" stroke-width="3"/>
+      <circle cx="43" cy="36" r="2.8" fill="#333"/><circle cx="57" cy="36" r="2.8" fill="#333"/>
+      <path d="M50 40 L62 43 L50 46Z" fill="#f28c28"/>
+      <circle cx="37" cy="43" r="4.4" fill="#ffb3b3"/><circle cx="63" cy="43" r="4.4" fill="#ffb3b3"/>
+      <path d="M34 52 Q50 60 66 52 L66 60 Q50 68 34 60Z" fill="#2e9e5b"/>
+      <circle cx="50" cy="74" r="3" fill="#333"/><circle cx="50" cy="84" r="3" fill="#333"/>
+    </symbol>
+    <symbol id="i-reindeer" viewBox="0 0 100 100">
+      <path d="M30 34 C20 26 16 14 20 6 M26 24 L14 20 M28 30 L18 34" fill="none" stroke="#a9713d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70 34 C80 26 84 14 80 6 M74 24 L86 20 M72 30 L82 34" fill="none" stroke="#a9713d" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="24" cy="44" rx="10" ry="7" fill="#d99a5b" transform="rotate(-30 24 44)"/>
+      <ellipse cx="76" cy="44" rx="10" ry="7" fill="#d99a5b" transform="rotate(30 76 44)"/>
+      <ellipse cx="50" cy="60" rx="27" ry="30" fill="#e8b07d" stroke="#c07f45" stroke-width="4"/>
+      <ellipse cx="50" cy="74" rx="16" ry="13" fill="#fbe3c2"/>
+      <circle cx="39" cy="56" r="3.6" fill="#333"/><circle cx="61" cy="56" r="3.6" fill="#333"/>
+      <circle cx="50" cy="69" r="7" fill="#e23b35"/>
+      <path d="M42 82 Q50 88 58 82" fill="none" stroke="#8a5a2b" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="31" cy="67" r="5" fill="#ffb3b3"/><circle cx="69" cy="67" r="5" fill="#ffb3b3"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 100 100">
+      <path d="M50 22 C32 22 26 40 26 56 L26 68 L18 80 L82 80 L74 68 L74 56 C74 40 68 22 50 22Z" fill="#ffd34d" stroke="#e8930c" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="16" r="7" fill="#e23b35"/>
+      <path d="M34 34 Q50 26 66 34" fill="none" stroke="#2e9e5b" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="41" cy="56" r="3.2" fill="#7a4a00"/><circle cx="59" cy="56" r="3.2" fill="#7a4a00"/>
+      <path d="M43 64 Q50 70 57 64" fill="none" stroke="#7a4a00" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="50" cy="89" r="6" fill="#e8930c"/>
+    </symbol>
+    <symbol id="i-ginger" viewBox="0 0 100 100">
+      <circle cx="50" cy="26" r="17" fill="#c07f45" stroke="#96592a" stroke-width="4"/>
+      <path d="M38 40 L18 56 Q12 62 18 68 Q23 73 30 68 L40 60 L40 88 Q40 94 46 94 Q52 94 52 88 L52 74 L52 88 Q52 94 58 94 Q64 94 64 88 L64 60 L74 68 Q81 73 86 68 Q92 62 86 56 L66 40 Q58 45 50 45 Q42 45 38 40Z" fill="#c07f45" stroke="#96592a" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="43" cy="24" r="2.8" fill="#fff"/><circle cx="57" cy="24" r="2.8" fill="#fff"/>
+      <path d="M43 32 Q50 37 57 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="50" cy="54" r="3.4" fill="#e23b35"/><circle cx="50" cy="64" r="3.4" fill="#2e9e5b"/>
+      <path d="M44 44 L56 44 L50 52Z" fill="#e23b35"/>
+    </symbol>
+    <symbol id="i-stocking" viewBox="0 0 100 100">
+      <path d="M32 14 L64 14 L64 52 Q64 60 72 66 Q86 76 80 88 Q75 97 62 95 L40 91 Q28 89 28 76 L28 30 Q28 14 32 14Z" fill="#e23b35" stroke="#b01e24" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="26" y="10" width="44" height="17" rx="8" fill="#fff" stroke="#e5d5c5" stroke-width="3"/>
+      <path d="M28 76 Q44 84 58 92 L40 91 Q28 89 28 76Z" fill="#fff"/>
+      <path d="M46 40 l3.4 7 7.6 1 -5.5 5.3 1.3 7.5 -6.8-3.6 -6.8 3.6 1.3-7.5 -5.5-5.3 7.6-1Z" fill="#ffd34d"/>
+      <circle cx="38" cy="52" r="3" fill="#fff"/><circle cx="58" cy="66" r="3" fill="#fff"/>
+    </symbol>
+    <symbol id="i-candy" viewBox="0 0 100 100">
+      <path d="M62 92 L62 40 Q62 14 40 14 Q18 14 18 34 Q18 50 32 50" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round"/>
+      <path d="M62 92 L62 40 Q62 14 40 14 Q18 14 18 34 Q18 50 32 50" fill="none" stroke="#e23b35" stroke-width="19" stroke-linecap="round" stroke-dasharray="13 15"/>
+    </symbol>
+    <symbol id="i-holly" viewBox="0 0 100 100">
+      <path d="M50 50 Q22 30 12 44 Q24 48 18 58 Q34 66 50 56Z" fill="#2e9e5b" stroke="#177245" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M50 50 Q78 30 88 44 Q76 48 82 58 Q66 66 50 56Z" fill="#2e9e5b" stroke="#177245" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M50 54 Q40 78 50 92 Q60 78 50 54Z" fill="#37b56a" stroke="#177245" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="42" cy="50" r="9" fill="#e23b35"/><circle cx="58" cy="50" r="9" fill="#ff5a52"/><circle cx="50" cy="62" r="9" fill="#d92b2b"/>
+      <circle cx="39" cy="47" r="2.6" fill="#ffd9d9"/><circle cx="55" cy="47" r="2.6" fill="#ffd9d9"/>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 100 100">
+      <path d="M38 78 V26 L76 16 V66" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="28" cy="78" rx="13" ry="10" fill="currentColor" transform="rotate(-18 28 78)"/>
+      <ellipse cx="66" cy="66" rx="13" ry="10" fill="currentColor" transform="rotate(-18 66 66)"/>
+    </symbol>
+    <symbol id="i-sausage" viewBox="0 0 100 100">
+      <path d="M22 70 Q14 44 40 30 Q70 14 82 30 Q92 44 72 58 Q44 78 22 70Z" fill="#e2703a" stroke="#b84a1e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M34 58 Q52 38 72 34" fill="none" stroke="#ffb38a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="44" cy="52" r="3" fill="#7a2d0e"/><circle cx="60" cy="44" r="3" fill="#7a2d0e"/>
+      <path d="M46 62 Q53 67 60 60" fill="none" stroke="#7a2d0e" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pastry" viewBox="0 0 100 100">
+      <rect x="16" y="26" width="68" height="52" rx="10" fill="#f7d774" stroke="#d99a26" stroke-width="4"/>
+      <path d="M16 42 Q32 34 48 42 Q64 50 84 42 M16 62 Q32 54 48 62 Q64 70 84 62" fill="none" stroke="#e8b64c" stroke-width="4"/>
+      <circle cx="40" cy="52" r="3" fill="#8a5a00"/><circle cx="60" cy="52" r="3" fill="#8a5a00"/>
+      <path d="M42 62 Q50 68 58 62" fill="none" stroke="#8a5a00" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="32" cy="60" r="4.4" fill="#ffb3b3"/><circle cx="68" cy="60" r="4.4" fill="#ffb3b3"/>
+    </symbol>
+    <symbol id="i-egg" viewBox="0 0 100 100">
+      <path d="M50 10 Q76 36 76 60 Q76 88 50 88 Q24 88 24 60 Q24 36 50 10Z" fill="#fff" stroke="#e5d5c5" stroke-width="4"/>
+      <circle cx="50" cy="60" r="17" fill="#ffb020" stroke="#e8930c" stroke-width="3.4"/>
+      <circle cx="44" cy="58" r="2.8" fill="#7a4a00"/><circle cx="56" cy="58" r="2.8" fill="#7a4a00"/>
+      <path d="M44 65 Q50 70 56 65" fill="none" stroke="#7a4a00" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sesame" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="62" rx="34" ry="24" fill="#4db2ff" stroke="#2b7fc4" stroke-width="4"/>
+      <path d="M16 62 Q50 78 84 62 Q78 88 50 88 Q22 88 16 62Z" fill="#7cc7ff"/>
+      <g fill="#333"><ellipse cx="36" cy="52" rx="5" ry="8" transform="rotate(-24 36 52)"/><ellipse cx="52" cy="46" rx="5" ry="8" transform="rotate(14 52 46)"/><ellipse cx="66" cy="54" rx="5" ry="8" transform="rotate(-12 66 54)"/><ellipse cx="44" cy="62" rx="5" ry="8" transform="rotate(30 44 62)"/><ellipse cx="60" cy="66" rx="5" ry="8" transform="rotate(-30 60 66)"/></g>
+    </symbol>
+    <symbol id="i-cheese" viewBox="0 0 100 100">
+      <path d="M12 66 L88 30 Q92 28 92 36 L92 68 Q92 76 84 76 L20 76 Q10 76 12 66Z" fill="#ffd34d" stroke="#e8930c" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="36" cy="62" r="7" fill="#f2b705"/><circle cx="64" cy="54" r="9" fill="#f2b705"/><circle cx="78" cy="68" r="5" fill="#f2b705"/>
+      <circle cx="47" cy="58" r="2.8" fill="#7a4a00"/><circle cx="58" cy="66" r="2.8" fill="#7a4a00"/>
+    </symbol>
+    <symbol id="i-tomato" viewBox="0 0 100 100">
+      <circle cx="50" cy="58" r="32" fill="#e23b35" stroke="#b01e24" stroke-width="4"/>
+      <path d="M50 30 Q42 16 28 18 Q38 26 36 32 Q46 26 50 34 Q54 26 64 32 Q62 26 72 18 Q58 16 50 30Z" fill="#2e9e5b"/>
+      <rect x="46" y="12" width="8" height="14" rx="4" fill="#177245"/>
+      <circle cx="41" cy="56" r="3.2" fill="#fff"/><circle cx="59" cy="56" r="3.2" fill="#fff"/>
+      <path d="M42 66 Q50 72 58 66" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+      <ellipse cx="34" cy="44" rx="7" ry="4.4" fill="#ff8a80" transform="rotate(-30 34 44)"/>
+    </symbol>
+    <symbol id="i-pineapple" viewBox="0 0 100 100">
+      <path d="M50 34 Q40 14 26 12 Q36 24 38 32 Q44 16 50 8 Q56 16 62 32 Q64 24 74 12 Q60 14 50 34Z" fill="#2e9e5b" stroke="#177245" stroke-width="3.4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="62" rx="27" ry="30" fill="#ffd34d" stroke="#e8930c" stroke-width="4"/>
+      <path d="M30 44 L70 80 M70 44 L30 80 M26 62 L74 62" stroke="#e8b64c" stroke-width="3.4"/>
+      <circle cx="42" cy="58" r="3" fill="#7a4a00"/><circle cx="58" cy="58" r="3" fill="#7a4a00"/>
+      <path d="M43 67 Q50 72 57 67" fill="none" stroke="#7a4a00" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-corn" viewBox="0 0 100 100">
+      <path d="M38 88 Q20 66 30 40 Q36 78 48 88Z" fill="#2e9e5b"/><path d="M62 88 Q80 66 70 40 Q64 78 52 88Z" fill="#37b56a"/>
+      <ellipse cx="50" cy="46" rx="21" ry="34" fill="#ffd34d" stroke="#e8930c" stroke-width="4"/>
+      <path d="M36 24 Q50 32 64 24 M33 42 Q50 50 67 42 M36 60 Q50 68 64 60 M50 14 V78" fill="none" stroke="#e8b64c" stroke-width="3.4"/>
+      <circle cx="43" cy="46" r="2.8" fill="#7a4a00"/><circle cx="57" cy="46" r="2.8" fill="#7a4a00"/>
+      <path d="M44 54 Q50 59 56 54" fill="none" stroke="#7a4a00" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-grape" viewBox="0 0 100 100">
+      <path d="M52 26 Q54 12 66 8" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M54 24 Q72 8 86 20 Q74 34 56 30Z" fill="#2e9e5b"/>
+      <g fill="#8b5cf6" stroke="#6d3fd4" stroke-width="3.4">
+        <circle cx="36" cy="42" r="13"/><circle cx="58" cy="40" r="13"/><circle cx="47" cy="58" r="13"/>
+        <circle cx="68" cy="57" r="12"/><circle cx="30" cy="60" r="11"/><circle cx="50" cy="76" r="12"/>
+      </g>
+      <circle cx="43" cy="56" r="2.6" fill="#fff"/><circle cx="54" cy="56" r="2.6" fill="#fff"/>
+      <path d="M43 63 Q48 67 53 63" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-orange" viewBox="0 0 100 100">
+      <circle cx="50" cy="56" r="34" fill="#f28c28" stroke="#d96f0e" stroke-width="4"/>
+      <path d="M50 24 Q52 12 64 8" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M52 22 Q70 8 82 18 Q70 32 54 28Z" fill="#2e9e5b"/>
+      <circle cx="41" cy="54" r="3.2" fill="#7a3d00"/><circle cx="59" cy="54" r="3.2" fill="#7a3d00"/>
+      <path d="M42 64 Q50 70 58 64" fill="none" stroke="#7a3d00" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="33" cy="63" r="4.6" fill="#ffb38a"/><circle cx="67" cy="63" r="4.6" fill="#ffb38a"/>
+    </symbol>
+    <symbol id="i-cinnamon" viewBox="0 0 100 100">
+      <g stroke="#8a4b1e" stroke-width="4">
+        <rect x="24" y="22" width="20" height="62" rx="10" fill="#c07f45" transform="rotate(-14 34 53)"/>
+        <rect x="56" y="22" width="20" height="62" rx="10" fill="#a9713d" transform="rotate(14 66 53)"/>
+      </g>
+      <path d="M30 34 Q40 30 46 38 M58 38 Q66 30 74 36" fill="none" stroke="#7a3d14" stroke-width="3.4"/>
+      <circle cx="44" cy="56" r="2.8" fill="#4a2408"/><circle cx="58" cy="56" r="2.8" fill="#4a2408"/>
+      <path d="M45 64 Q51 69 57 64" fill="none" stroke="#4a2408" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cloves" viewBox="0 0 100 100">
+      <g stroke="#5b3413" stroke-width="3.6">
+        <path d="M36 44 L32 82 Q36 88 41 82 L40 44Z" fill="#8a5a2b"/>
+        <path d="M62 40 L60 80 Q64 86 69 80 L68 40Z" fill="#a9713d"/>
+      </g>
+      <circle cx="37" cy="34" r="13" fill="#6d3f16"/><circle cx="64" cy="30" r="12" fill="#7a4a1e"/>
+      <circle cx="33" cy="32" r="2.4" fill="#fff"/><circle cx="42" cy="32" r="2.4" fill="#fff"/>
+      <circle cx="60" cy="28" r="2.4" fill="#fff"/><circle cx="69" cy="28" r="2.4" fill="#fff"/>
+    </symbol>
+    <symbol id="i-wine" viewBox="0 0 100 100">
+      <path d="M30 14 L70 14 Q70 46 50 50 Q30 46 30 14Z" fill="#e8f4ff" stroke="#9fc6e8" stroke-width="4"/>
+      <path d="M33 26 L67 26 Q65 43 50 46 Q35 43 33 26Z" fill="#8e1f3c"/>
+      <rect x="46" y="50" width="8" height="28" fill="#9fc6e8"/>
+      <path d="M30 86 Q50 78 70 86 L70 90 L30 90Z" fill="#9fc6e8"/>
+      <circle cx="43" cy="34" r="2.6" fill="#fff"/><circle cx="57" cy="34" r="2.6" fill="#fff"/>
+      <path d="M44 41 Q50 45 56 41" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cola" viewBox="0 0 100 100">
+      <rect x="30" y="18" width="40" height="68" rx="9" fill="#e23b35" stroke="#b01e24" stroke-width="4"/>
+      <rect x="30" y="18" width="40" height="10" fill="#cfd8dc"/>
+      <path d="M30 52 Q42 42 50 52 Q58 62 70 52 L70 66 Q58 76 50 66 Q42 56 30 66Z" fill="#fff"/>
+      <circle cx="43" cy="38" r="2.8" fill="#fff"/><circle cx="57" cy="38" r="2.8" fill="#fff"/>
+      <path d="M44 45 Q50 49 56 45" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-ham" viewBox="0 0 100 100">
+      <path d="M28 34 Q28 16 50 16 Q74 16 74 38 Q74 66 56 76 L40 84 Q26 88 24 72 Q22 54 28 34Z" fill="#ff9eb5" stroke="#e56b8c" stroke-width="4"/>
+      <ellipse cx="50" cy="44" rx="17" ry="21" fill="#ffd3de"/>
+      <circle cx="44" cy="42" r="2.8" fill="#8c2f4a"/><circle cx="57" cy="42" r="2.8" fill="#8c2f4a"/>
+      <path d="M44 51 Q50 56 57 51" fill="none" stroke="#8c2f4a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="36" cy="50" r="4.4" fill="#ff7d9c"/><circle cx="65" cy="50" r="4.4" fill="#ff7d9c"/>
+    </symbol>
+    <symbol id="i-bread" viewBox="0 0 100 100">
+      <path d="M26 34 Q14 34 14 50 Q14 62 24 66 L24 84 Q24 90 30 90 L70 90 Q76 90 76 84 L76 66 Q86 62 86 50 Q86 34 74 34 Q62 22 50 22 Q38 22 26 34Z" fill="#f2c078" stroke="#c98a3d" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M30 42 Q50 32 70 42 L70 80 L30 80Z" fill="#fff3d9"/>
+      <circle cx="43" cy="58" r="3" fill="#7a4a00"/><circle cx="57" cy="58" r="3" fill="#7a4a00"/>
+      <path d="M44 67 Q50 72 56 67" fill="none" stroke="#7a4a00" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="36" cy="66" r="4.4" fill="#ffb3b3"/><circle cx="64" cy="66" r="4.4" fill="#ffb3b3"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 100 100">
+      <rect x="8" y="28" width="84" height="58" rx="14" fill="#e23b35" stroke="#b01e24" stroke-width="4"/>
+      <path d="M34 28 L42 14 L58 14 L66 28Z" fill="#ff5a52" stroke="#b01e24" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="57" r="19" fill="#fff" stroke="#b01e24" stroke-width="4"/>
+      <circle cx="50" cy="57" r="11" fill="#4db2ff"/>
+      <circle cx="45" cy="52" r="3.4" fill="#fff"/>
+      <circle cx="80" cy="40" r="4.4" fill="#ffd34d"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 100 100">
+      <path d="M50 12 V58 M32 42 L50 60 L68 42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 72 V84 Q16 90 22 90 H78 Q84 90 84 84 V72" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cards" viewBox="0 0 100 100">
+      <rect x="30" y="14" width="52" height="68" rx="10" fill="#ffd34d" stroke="#e8930c" stroke-width="4" transform="rotate(9 56 48)"/>
+      <rect x="16" y="20" width="52" height="68" rx="10" fill="#fff" stroke="#177245" stroke-width="4" transform="rotate(-7 42 54)"/>
+      <path d="M42 36 l4.6 9.4 10.4 1.5 -7.5 7.3 1.8 10.3 -9.3-4.9 -9.3 4.9 1.8-10.3 -7.5-7.3 10.4-1.5Z" fill="#e23b35"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="42" fill="#e23b35" stroke="#b01e24" stroke-width="5"/>
+      <path d="M40 32 L72 50 L40 68Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/>
+      <path d="M16 9q2 3 0 6M18.5 6.5q3.5 5.5 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="garland" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="music-row">
+    <button id="musicBtn" class="music-btn" aria-pressed="true" aria-label="聖誕背景音樂開關">
+      <svg><use href="#i-music"/></svg>Music 音樂<span class="state" id="musicState">ON</span>
+    </button>
+  </div>
+
+  <!-- 3-step guide -->
+  <nav class="steps" aria-label="學習步驟">
+    <div class="step current" id="step1"><span class="n">1</span><span>Watch the video<small>先看影片</small></span></div>
+    <div class="step" id="step2"><span class="n">2</span><span>Review the flashcards<small>複習閃卡</small></span></div>
+    <div class="step" id="step3"><span class="n">3</span><span>Take the quiz<small>做測驗</small></span></div>
+  </nav>
+
+  <!-- START / STEP 1 -->
+  <section id="start" class="card hero">
+    <h1>Xmas Party <span class="green">Quiz!</span></h1>
+    <p class="subtitle">Watch the video. Learn the words. Take the quiz!</p>
+    <p class="subtitle-zh">1 先看影片 → 2 複習閃卡 → 3 做測驗，贏得你的獎杯！</p>
+    <p class="no-login">No login needed — just start!<br>不需要登入 Facebook 或任何帳號，打開就能直接開始。</p>
+
+    <div class="video-box">
+      <p class="video-label">Step 1: Watch the video! <span class="zh">先看影片</span></p>
+      <div class="video-frame">
+        <video id="homeVideo" controls playsinline preload="metadata" poster="assets/d81c203351.jpg"
+               src="assets/abcd10c5ed.mp4" aria-label="Xmas Party 教學影片"></video>
+      </div>
+      <p class="video-hint">Watch carefully! Next week, we will make these three foods together.<br>仔細看喔！下禮拜的派對課，我們要一起做這三種食物。</p>
+      <div id="videoDone" class="video-done hidden">
+        Great! You watched the video!
+        <small>太棒了，影片看完了！接下來複習單字閃卡吧。想再看一次影片也可以喔。</small>
+        <button id="videoDoneBtn" class="btn-big btn-flash"><svg><use href="#i-cards"/></svg>Step 2: Flashcards 複習閃卡 →</button>
+      </div>
+    </div>
+
+    <div class="foods">
+      <div class="food"><img src="assets/d97a968a1c.jpg" alt="裹毛毯的豬" /><b>Pigs in a Blanket</b><span>裹毛毯的豬</span></div>
+      <div class="food"><img src="assets/14ad54744d.jpg" alt="熱紅酒小孩版" /><b>Mulled Wine for Kids</b><span>熱紅酒（小孩版）</span></div>
+      <div class="food"><img src="assets/54349d069e.jpg" alt="聖誕披薩" /><b>Christmas Pizza</b><span>聖誕披薩</span></div>
+    </div>
+
+    <div class="how">
+      <div><svg><use href="#i-bell"/></svg>Listen and answer. 聽力題</div>
+      <div><svg><use href="#i-cheese"/></svg>Tick the food we need. 勾選食材</div>
+      <div><svg><use href="#i-candy"/></svg>Put the steps in order. 步驟排序</div>
+      <div><svg><use href="#i-gift"/></svg>Get your trophy! 贏得獎杯</div>
+    </div>
+
+    <div class="name-row">
+      <label for="nameInput">My name is… 我的名字是</label>
+      <input id="nameInput" type="text" maxlength="24" placeholder="e.g. Amy" autocomplete="off" />
+    </div>
+
+    <div class="home-choices">
+      <button id="flashBtn" class="btn-big btn-flash"><svg><use href="#i-cards"/></svg>Step 2: Flashcards 複習閃卡 →</button>
+      <button id="startBtn" class="btn-big"><svg><use href="#i-bell"/></svg>Step 3: Quiz 直接測驗</button>
+    </div>
+    <p class="score-note">已經看過影片的同學，可以直接按 Step 2 複習閃卡，或按 Step 3 做測驗。滿分 100 分，共 10 題：選擇題與勾選食材題每題 8 分（選擇題第二次答對得 4 分；勾選題依「勾對的正確食材 − 誤勾」比例給分）；2 題聽力題每題 10 分；3 題步驟排序共 40 分，依步驟放對的位置給分。進入閃卡或測驗後會播放輕柔的聖誕背景音樂，可隨時用上方按鈕開關；看影片時音樂會自動暫停。閃卡想聽英文時按 Listen 按鈕，記得開聲音喔！</p>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="flash" class="hidden">
+    <div class="flash-head">
+      <h2>Step 2: Word Flashcards 單字閃卡</h2>
+      <p>Tap the card to flip. Tap Listen to hear the word! 點卡片翻面，想聽英文就按 Listen。</p>
+      <button class="btn-rewatch" data-rewatch><svg><use href="#i-play"/></svg>Watch the video again 再看一次影片</button>
+    </div>
+    <div class="progress flash-progress" aria-hidden="true"><i id="flashBar"></i></div>
+    <p class="flash-count" id="flashCount">Card 1 / 17</p>
+
+    <div class="flash-scene">
+      <button id="flashCard" class="flash-card" aria-label="單字閃卡，點一下翻面">
+        <span class="flash-inner" id="flashInner">
+          <span class="flash-face flash-front" id="flashFront"></span>
+          <span class="flash-face flash-back" id="flashBack"></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="flash-controls">
+      <button id="flashPrev" class="btn-nav">← 上一張</button>
+      <button id="flashSpeak" class="btn-listen"><svg><use href="#i-sound"/></svg>Listen 聽一次</button>
+      <button id="flashNext" class="btn-nav">下一張 →</button>
+      <button id="flashShuffle" class="btn-nav">Shuffle 洗牌</button>
+    </div>
+    <p id="flashVoiceHint" class="voice-hint hidden" aria-live="polite"></p>
+
+    <div id="flashDone" class="flash-done hidden">
+      Great job! You learned all the words!
+      <small>太棒了，17 張閃卡都看完了！想再練一次，還是進入測驗呢？</small>
+    </div>
+
+    <div class="flash-choice">
+      <button id="flashAgain" class="btn-big btn-flash"><svg><use href="#i-cards"/></svg>Practice again 再練一次閃卡</button>
+      <button id="flashToQuiz" class="btn-big"><svg><use href="#i-bell"/></svg>Step 3: Go to the quiz 進入測驗</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="quiz-top">
+      <span class="q-count" id="qCount">Question 1 / 8</span>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <button id="soundBtn" class="sound-btn" aria-label="聲音開關"><svg><use href="#i-sound"/></svg></button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="rewatch-row">
+      <button class="btn-rewatch" data-rewatch><svg><use href="#i-play"/></svg>Watch the video again 再看一次影片</button>
+    </div>
+
+    <div class="card">
+      <div class="q-layout">
+        <div id="qMedia"></div>
+        <div>
+          <span class="tag" id="qTag"></span>
+          <h2 class="q" id="qText"></h2>
+          <p class="q-zh" id="qZh"></p>
+          <div id="dishChip"></div>
+          <div id="qBody"></div>
+          <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+          <div class="next-row"><button id="nextBtn" class="btn-next hidden">Next 下一題 →</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card cert" id="cert">
+      <svg class="holly tl"><use href="#i-holly"/></svg>
+      <svg class="holly tr"><use href="#i-holly"/></svg>
+      <h2>Merry Christmas!</h2>
+      <p class="for">This trophy is for 這座獎杯頒給</p>
+      <p class="who" id="whoName">Super Star</p>
+
+      <svg class="trophy" viewBox="0 0 200 210" role="img" aria-label="獎杯">
+        <defs>
+          <linearGradient id="tgrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--t1)"/>
+            <stop offset="1" style="stop-color:var(--t2)"/>
+          </linearGradient>
+        </defs>
+        <path d="M42 38 Q8 42 16 74 Q22 100 52 104 L52 88 Q34 84 32 66 Q31 50 44 50Z" fill="url(#tgrad)"/>
+        <path d="M158 38 Q192 42 184 74 Q178 100 148 104 L148 88 Q166 84 168 66 Q169 50 156 50Z" fill="url(#tgrad)"/>
+        <path d="M40 26 L160 26 L156 86 Q152 124 100 128 Q48 124 44 86Z" fill="url(#tgrad)"/>
+        <g id="woodGrain" class="hidden" stroke="#7a4a1e" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round">
+          <path d="M58 44 Q86 38 112 46"/><path d="M54 70 Q92 62 140 72"/><path d="M62 96 Q96 90 134 98"/>
+        </g>
+        <path id="plasticShine" class="hidden" d="M58 34 Q52 70 66 104 L80 108 Q66 72 72 34Z" fill="#ffffff" opacity=".55"/>
+        <path d="M100 48 l7.6 15.4 17 2.5 -12.3 12 2.9 16.9 -15.2-8 -15.2 8 2.9-16.9 -12.3-12 17-2.5Z" fill="#fff" opacity=".92"/>
+        <circle cx="92" cy="76" r="3" fill="#7a4a00"/><circle cx="108" cy="76" r="3" fill="#7a4a00"/>
+        <path d="M92 84 Q100 90 108 84" fill="none" stroke="#7a4a00" stroke-width="3" stroke-linecap="round"/>
+        <rect x="90" y="128" width="20" height="26" fill="url(#tgrad)"/>
+        <rect x="66" y="154" width="68" height="14" rx="6" fill="url(#tgrad)"/>
+        <rect x="54" y="168" width="92" height="22" rx="7" fill="#8a5a2b"/>
+        <rect x="54" y="168" width="92" height="8" rx="4" fill="#a9713d"/>
+      </svg>
+
+      <p class="tier" id="tierName"></p>
+      <p class="score"><span id="scoreNum">0</span><small> / 100</small></p>
+      <p class="cheer" id="cheer"></p>
+
+      <div class="review" id="review"></div>
+
+      <div class="photo-actions">
+        <button id="photoBtn" class="btn-photo"><svg><use href="#i-camera"/></svg>和獎狀合影 Take a photo!</button>
+        <button id="certBtn" class="btn-download"><svg><use href="#i-download"/></svg>下載獎狀圖片</button>
+      </div>
+      <p class="privacy-note">合影照片只在這台裝置（iPad 或 Mac）上產生，不會上傳。iPad 拍好後長按照片儲存到相簿，Mac 按下載即可。</p>
+
+      <div id="photoMsg" class="photo-msg hidden" role="status" aria-live="polite"></div>
+
+      <div id="photoStage" class="photo-stage hidden">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <div class="photo-frame" aria-hidden="true">
+          <svg class="pf-holly l"><use href="#i-holly"/></svg>
+          <svg class="pf-holly r"><use href="#i-holly"/></svg>
+          <div class="pf-top">Merry Christmas!</div>
+          <div class="pf-bottom">
+            <b id="pfName">Super Star</b>
+            <span id="pfTier"></span>
+          </div>
+        </div>
+      </div>
+      <div id="photoControls" class="photo-controls hidden">
+        <button id="shutterBtn" class="btn-shutter"><svg><use href="#i-camera"/></svg>拍照 Cheese!</button>
+        <button id="camCloseBtn" class="btn-nav">關閉相機</button>
+      </div>
+
+      <div id="photoResult" class="photo-result hidden">
+        <img id="photoImg" alt="我和獎狀的合影" />
+        <p id="photoHint">長按上面的照片，就可以儲存到 iPad 相簿喔！</p>
+        <div class="photo-controls">
+          <a id="photoDownload" class="btn-download" href="#" download="xmas-party-trophy.jpg"><svg><use href="#i-download"/></svg>下載照片</a>
+          <button id="retakeBtn" class="btn-nav">再拍一張</button>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="againBtn" class="btn-big"><svg><use href="#i-star"/></svg>Play again! 再玩一次</button>
+        <button class="btn-rewatch" data-rewatch><svg><use href="#i-play"/></svg>Watch the video again 再看一次影片</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- rewatch video modal -->
+<div id="videoModal" class="hidden" role="dialog" aria-modal="true" aria-label="Xmas Party 教學影片">
+  <div class="vm-box card">
+    <div class="vm-head">
+      <b>Watch again! 再看一次影片</b>
+      <button id="vmClose" class="vm-close">✕ Close 關閉</button>
+    </div>
+    <div class="video-frame">
+      <video id="rewatchVideo" controls playsinline preload="none" poster="assets/d81c203351.jpg"
+             src="assets/abcd10c5ed.mp4" aria-label="Xmas Party 教學影片"></video>
+    </div>
+    <p class="vm-note">Look at the food and the steps. 看完按「關閉」，就可以繼續剛才的進度喔！</p>
+  </div>
+</div>
+
+<!-- reward pop -->
+<div id="reward" aria-hidden="true">
+  <div class="reward-inner">
+    <div class="burst" id="burst"></div>
+    <svg class="reward-icon"><use id="rewardUse" href="#i-star"/></svg>
+    <div class="reward-phrase" id="rewardPhrase">Great job!</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- data (exactly as in the video) ---------- */
+  var QUESTIONS = [
+    { type:"choice", tag:"The Party", tagZh:"派對", icon:"i-tree", img:"assets/d81c203351.jpg",
+      alt:"聖誕派對餐桌", max:8,
+      q:"What party is next week?", zh:"下禮拜會舉辦什麼派對？",
+      options:[
+        {t:"A Christmas party", ok:true},
+        {t:"A birthday party"},
+        {t:"A Halloween party"}
+      ],
+      hint:"Look! A tree and a snowman!", hintZh:"看看圖片，有聖誕樹和雪人喔！",
+      explain:"Yes! Next week is our Christmas party!", explainZh:"答對了！下禮拜是我們的聖誕派對！" },
+
+    { type:"choice", tag:"Three Foods", tagZh:"三種食物", icon:"i-gift", img:"trio",
+      alt:"三種派對食物", max:8,
+      q:"What foods will we make?", zh:"派對中我們會製作哪些食物？",
+      options:[
+        {t:"Pigs in a Blanket, Mulled Wine for Kids, and Christmas Pizza", ok:true},
+        {t:"Cake, ice cream, and apple juice"},
+        {t:"Noodles, salad, and tomato soup"}
+      ],
+      hint:"One, two, three foods!", hintZh:"想想影片裡的三種食物！",
+      explain:"Yummy! We will make three foods together!", explainZh:"我們會一起做這三種食物！" },
+
+
+    { type:"listening", tag:"Listen!", tagZh:"聽力題", icon:"i-bell", img:"trio",
+      alt:"三種派對食物", max:10,
+      q:"Listen! What food is it?", zh:"仔細聽英文，選出正確的食物。可以按喇叭重播喔！",
+      audio:"assets/866070d243.mp3", say:"Wrap the sausage. Put egg on top.",
+      options:[
+        {t:"Pigs in a Blanket", img:"assets/d97a968a1c.jpg", ok:true},
+        {t:"Mulled Wine for Kids", img:"assets/14ad54744d.jpg"},
+        {t:"Christmas Pizza", img:"assets/54349d069e.jpg"}
+      ],
+      hint:"Listen again. Wrap the sausage. Egg on top!", hintZh:"再聽一次，包香腸、刷蛋液是哪一道呢？",
+      explain:"Yes! Wrap the sausage. Put egg on top. It is Pigs in a Blanket!",
+      explainZh:"聽到了嗎？包香腸、刷蛋液，就是裹毛毯的豬！" },
+
+    { type:"ingredients", tag:"What do we need?", tagZh:"需要什麼食材？", icon:"i-star", img:"assets/d97a968a1c.jpg",
+      alt:"裹毛毯的豬", max:8, dish:"Pigs in a Blanket", dishZh:"裹毛毯的豬",
+      q:"Tick the food we need!", zh:"勾選裹毛毯的豬需要的所有食材，再按確認。",
+      ingredients:[
+        {t:"sausages", zh:"小熱狗香腸", img:"assets/19b7eda7a8.jpg", ok:true},
+        {t:"puff pastry", zh:"酥皮", img:"assets/811017e276.jpg", ok:true},
+        {t:"egg", zh:"蛋", img:"assets/27d26b5e98.jpg", ok:true},
+        {t:"black sesame", zh:"黑芝麻", img:"assets/916c16db02.jpg", ok:true},
+        {t:"cheese", zh:"起司", img:"assets/bf2d09d19f.jpg"},
+        {t:"tomato sauce", zh:"番茄醬", img:"assets/62aca268f9.jpg"},
+        {t:"pineapple", zh:"鳳梨", img:"assets/ef5f95691b.jpg"},
+        {t:"corn", zh:"玉米", img:"assets/b1aace95d4.jpg"}
+      ],
+      explain:"Wrap, wrap, wrap! Golden and yummy!", explainZh:"小香腸包進酥皮裡，刷蛋液、撒黑芝麻，烤得金黃！" },
+
+    { type:"ingredients", tag:"What do we need?", tagZh:"需要什麼食材？", icon:"i-bell", img:"assets/14ad54744d.jpg",
+      alt:"熱紅酒小孩版", max:8, dish:"Mulled Wine for Kids", dishZh:"熱紅酒（小孩版）",
+      q:"Tick the food we need!", zh:"勾選熱紅酒（小孩版）需要的所有食材，再按確認。",
+      ingredients:[
+        {t:"grape juice", zh:"葡萄汁", img:"assets/47cb285ed8.jpg", ok:true},
+        {t:"orange", zh:"柳橙", img:"assets/e5dde22d72.jpg", ok:true},
+        {t:"cinnamon", zh:"肉桂", img:"assets/31ffde0496.jpg", ok:true},
+        {t:"cloves", zh:"丁香", img:"assets/06ffd2150d.jpg", ok:true},
+        {t:"wine", zh:"紅酒", icon:"i-wine"},
+        {t:"cola", zh:"可樂", icon:"i-cola"},
+        {t:"ham", zh:"火腿", img:"assets/115c448447.jpg"},
+        {t:"cheese", zh:"起司", img:"assets/bf2d09d19f.jpg"}
+      ],
+      explain:"No alcohol! Grape juice is safe and yummy for kids.", explainZh:"沒有酒精！葡萄汁對小朋友安全又好喝。" },
+
+    { type:"ingredients", tag:"What do we need?", tagZh:"需要什麼食材？", icon:"i-ginger", img:"assets/54349d069e.jpg",
+      alt:"聖誕披薩", max:8, dish:"Christmas Pizza", dishZh:"聖誕披薩",
+      q:"Tick the food we need!", zh:"勾選聖誕披薩需要的所有食材，再按確認。",
+      ingredients:[
+        {t:"bread", zh:"吐司", img:"assets/53080a15f1.jpg", ok:true},
+        {t:"tomato sauce", zh:"番茄醬", img:"assets/62aca268f9.jpg", ok:true},
+        {t:"ham", zh:"火腿", img:"assets/115c448447.jpg", ok:true},
+        {t:"corn", zh:"玉米", img:"assets/b1aace95d4.jpg", ok:true},
+        {t:"pineapple", zh:"鳳梨", img:"assets/ef5f95691b.jpg", ok:true},
+        {t:"cheese", zh:"起司", img:"assets/bf2d09d19f.jpg", ok:true},
+        {t:"black sesame", zh:"黑芝麻", img:"assets/916c16db02.jpg"},
+        {t:"cinnamon", zh:"肉桂", img:"assets/31ffde0496.jpg"},
+        {t:"grape juice", zh:"葡萄汁", img:"assets/47cb285ed8.jpg"},
+        {t:"egg", zh:"蛋", img:"assets/27d26b5e98.jpg"}
+      ],
+      explain:"Cheese on top! Bake it. Yummy pizza!", explainZh:"最後撒上起司，烤好就是美味披薩！" },
+
+
+    { type:"listening", tag:"Listen!", tagZh:"聽力題", icon:"i-bell", img:"assets/54349d069e.jpg",
+      alt:"聖誕披薩", max:10,
+      q:"Listen! What do we put on top?", zh:"仔細聽英文，最後撒在披薩上面的是什麼？可以按喇叭重播喔！",
+      audio:"assets/3ff8a79bed.mp3", say:"Put cheese on top. Bake it.",
+      options:[
+        {t:"cheese", img:"assets/bf2d09d19f.jpg", ok:true},
+        {t:"black sesame", img:"assets/916c16db02.jpg"},
+        {t:"cinnamon", img:"assets/31ffde0496.jpg"}
+      ],
+      hint:"Listen again. Cheese on top!", hintZh:"再聽一次，最後撒上去的是起司喔！",
+      explain:"Yes! Put cheese on top. Bake it. Yummy pizza!",
+      explainZh:"聽到了嗎？最後撒上起司，烤好就是聖誕披薩！" },
+
+    { type:"order", tag:"Put the steps in order", tagZh:"步驟排序", icon:"i-candy", img:"assets/d97a968a1c.jpg",
+      alt:"裹毛毯的豬", max:12, dish:"Pigs in a Blanket", dishZh:"裹毛毯的豬",
+      q:"Put the steps in order.", zh:"請依順序點選裹毛毯的豬的烹飪步驟。",
+      steps:[
+        {t:"Cut the pastry.", zh:"酥皮對切成兩個長方形"},
+        {t:"Wrap the sausage.", zh:"用酥皮包起小香腸"},
+        {t:"Put egg on top.", zh:"刷上蛋液"},
+        {t:"Add black sesame.", zh:"撒上黑芝麻"},
+        {t:"Bake it.", zh:"烤到膨脹金黃"}
+      ],
+      explain:"Cut, wrap, egg, sesame, bake. Great job!", explainZh:"切、包、刷蛋液、撒芝麻、烤——完成！" },
+
+    { type:"order", tag:"Put the steps in order", tagZh:"步驟排序", icon:"i-snowman", img:"assets/14ad54744d.jpg",
+      alt:"熱紅酒小孩版", max:12, dish:"Mulled Wine for Kids", dishZh:"熱紅酒（小孩版）",
+      q:"Put the steps in order.", zh:"請依順序點選熱紅酒（小孩版）的烹飪步驟。",
+      steps:[
+        {t:"Pour grape juice in a pot.", zh:"把葡萄汁倒入鍋中"},
+        {t:"Put orange, cinnamon, and cloves in.", zh:"放入柳橙、肉桂、丁香"},
+        {t:"Warm it slowly. Do not boil.", zh:"小火溫熱，不要煮沸"},
+        {t:"Pour it in a cup.", zh:"倒入杯中"}
+      ],
+      explain:"Warm and sweet. Drink it slowly!", explainZh:"溫溫甜甜的，慢慢喝！" },
+
+    { type:"order", tag:"Put the steps in order", tagZh:"步驟排序", icon:"i-reindeer", img:"assets/54349d069e.jpg",
+      alt:"聖誕披薩", max:16, dish:"Christmas Pizza", dishZh:"聖誕披薩",
+      q:"Put the steps in order.", zh:"請依順序點選聖誕披薩的烹飪步驟。",
+      steps:[
+        {t:"Cut the bread.", zh:"吐司對切成三角形"},
+        {t:"Make a big circle.", zh:"在烤盤上排成大圓"},
+        {t:"Put sauce on top.", zh:"刷上番茄醬"},
+        {t:"Add ham, corn, and pineapple.", zh:"放火腿、玉米、鳳梨"},
+        {t:"Put cheese on top.", zh:"最後撒上起司"},
+        {t:"Bake it.", zh:"烤到起司融化"}
+      ],
+      explain:"Cheese last! Hot and yummy pizza!", explainZh:"起司最後撒，熱騰騰的披薩完成！" }
+  ];
+
+  var REWARDS = [
+    {icon:"i-star", phrase:"Great job!"},
+    {icon:"i-tree", phrase:"Merry Christmas!"},
+    {icon:"i-gift", phrase:"Wow! Super!"},
+    {icon:"i-snowman", phrase:"Ho ho ho!"},
+    {icon:"i-reindeer", phrase:"Yummy!"},
+    {icon:"i-bell", phrase:"Jingle bells!"},
+    {icon:"i-ginger", phrase:"You did it!"},
+    {icon:"i-stocking", phrase:"Great job!"}
+  ];
+
+  var TIERS = [
+    {min:90, en:"Gold Trophy", zh:"金牌獎杯", t1:"#ffe27a", t2:"#e8930c",
+     cheer:"Amazing! You are a Christmas star!", cheerZh:"太厲害了！你是聖誕之星！"},
+    {min:75, en:"Silver Trophy", zh:"銀牌獎杯", t1:"#ffffff", t2:"#9aa7b4",
+     cheer:"Great job! See you at the party!", cheerZh:"做得很好！派對見！"},
+    {min:60, en:"Bronze Trophy", zh:"銅牌獎杯", t1:"#f0b27a", t2:"#a05c2c",
+     cheer:"Good job! Yummy foods are coming!", cheerZh:"不錯喔！美味食物快來了！"},
+    {min:45, en:"Iron Trophy", zh:"鐵牌獎杯", t1:"#b6c0cc", t2:"#4b5563",
+     cheer:"Good try! Watch the video again!", cheerZh:"很好的嘗試！再看一次影片吧！"},
+    {min:30, en:"Wood Trophy", zh:"木牌獎杯", t1:"#d9a05b", t2:"#8a5a2b", wood:true,
+     cheer:"Keep going! You can do it!", cheerZh:"繼續加油！你可以的！"},
+    {min:0, en:"Plastic Trophy", zh:"塑膠獎杯", t1:"#7dd3fc", t2:"#ec4899", plastic:true,
+     cheer:"Good try! Play again and get more stars!", cheerZh:"很好的嘗試！再玩一次，拿更多星星！"}
+  ];
+
+  /* ---------- state ---------- */
+  var idx = 0, scores = [], attempts = 0, locked = false;
+  var placed = [], checksUsed = 0, rewardIdx = 0, soundOn = true, audioCtx = null;
+  var picked = {}, musicOn = true, musicStarted = false, musicGain = null, musicTimer = null, nextNoteTime = 0, noteIdx = 0;
+  var resultTotal = 0, resultTier = TIERS[0], resultName = "Super Star", camStream = null;
+
+  /* ---------- snow ---------- */
+  (function snow(){
+    var box = $("snow"), glyphs = ["❄","❅","✻","•"];
+    for (var i = 0; i < 42; i++){
+      var s = document.createElement("span");
+      s.className = "flake";
+      s.textContent = glyphs[i % glyphs.length];
+      s.style.left = (Math.random() * 100) + "vw";
+      s.style.fontSize = (10 + Math.random() * 16) + "px";
+      s.style.animationDuration = (7 + Math.random() * 9) + "s";
+      s.style.animationDelay = (-Math.random() * 12) + "s";
+      s.style.opacity = 0.45 + Math.random() * 0.5;
+      box.appendChild(s);
+    }
+  })();
+
+  /* ---------- sound: little bells + music-box Jingle Bells ---------- */
+  function ensureAudio(){
+    if (!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      musicGain = audioCtx.createGain();
+      musicGain.gain.value = 1;
+      musicGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, t, peak, dur, dest, type){
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(peak, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain); gain.connect(dest || audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  function bell(notes){
+    if (!soundOn || !ensureAudio()) return;
+    /* duck the background music so the reward chime stands out */
+    if (musicGain && musicStarted){
+      var now = audioCtx.currentTime;
+      musicGain.gain.cancelScheduledValues(now);
+      musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+      musicGain.gain.linearRampToValueAtTime(0.22, now + 0.08);
+      musicGain.gain.linearRampToValueAtTime(1, now + 1.15);
+    }
+    notes.forEach(function(freq, i){
+      tone(freq, audioCtx.currentTime + i * 0.13, 0.2, 0.55);
+    });
+  }
+  /* ---------- English voice: pre-recorded MP3 (American male, slow) ----------
+     Every flashcard / listening question carries its own recording path in
+     its data (card.audio / q.audio); playback never derives the file from
+     the card's position, so shuffling or changing cards cannot mismatch
+     the word and the voice. No browser speech synthesis.
+     Files are fetched and decoded once, then played through WebAudio.
+     (The old player reused one <audio> element, swapping src and seeking
+     to 0 before metadata loaded; on iPad Safari that silently fails for
+     many cards.) If WebAudio/fetch is unavailable we fall back to a
+     dedicated <audio> element per file. A failed play retries once and
+     then asks the student to tap again — never silent. */
+  var voiceBuffers = {}, voiceLoading = {}, voiceEls = {};
+  var voiceSource = null, voiceElCurrent = null, voiceToken = 0, voiceBtn = null;
+  window.__xmasVoiceLog = [];
+  function voiceLog(src, via, ok){ window.__xmasVoiceLog.push({src:src, via:via, ok:!!ok}); }
+  function setMusicDuck(duck){
+    if (musicGain && musicStarted && audioCtx){
+      var now = audioCtx.currentTime;
+      musicGain.gain.cancelScheduledValues(now);
+      musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+      musicGain.gain.linearRampToValueAtTime(duck ? 0.15 : 1, now + (duck ? 0.1 : 0.5));
+    }
+  }
+  function clearVoiceBtn(){
+    if (voiceBtn){ voiceBtn.classList.remove("playing"); voiceBtn.classList.remove("loading"); voiceBtn = null; }
+  }
+  function stopCurrentVoice(){
+    if (voiceSource){ try { voiceSource.onended = null; voiceSource.stop(); } catch (e) {} voiceSource = null; }
+    if (voiceElCurrent){ try { voiceElCurrent.pause(); } catch (e) {} voiceElCurrent = null; }
+  }
+  function stopVoice(){
+    voiceToken++;
+    stopCurrentVoice();
+    clearVoiceBtn();
+    setMusicDuck(false);
+  }
+  function loadVoiceBuffer(src){
+    if (voiceBuffers[src]) return Promise.resolve(voiceBuffers[src]);
+    if (voiceLoading[src]) return voiceLoading[src];
+    voiceLoading[src] = fetch(src).then(function(r){
+      if (!r.ok) throw new Error("voice fetch " + r.status);
+      return r.arrayBuffer();
+    }).then(function(buf){
+      return new Promise(function(resolve, reject){
+        var p;
+        try { p = audioCtx.decodeAudioData(buf, resolve, reject); }
+        catch (e) { reject(e); return; }
+        if (p && p.catch) p.catch(reject);
+      });
+    }).then(function(buffer){
+      voiceBuffers[src] = buffer;
+      delete voiceLoading[src];
+      return buffer;
+    }).catch(function(err){
+      delete voiceLoading[src];
+      throw err;
+    });
+    return voiceLoading[src];
+  }
+  /* Warm every recording up front (17 words + 2 listening sentences,
+     ~0.9 MB total) so Listen plays instantly and on the right card. */
+  function preloadVoices(){
+    if (!ensureAudio() || !window.fetch) return;
+    var srcs = [];
+    FLASHCARDS.forEach(function(c){ if (c.audio) srcs.push(c.audio); });
+    QUESTIONS.forEach(function(q){ if (q.audio) srcs.push(q.audio); });
+    srcs.forEach(function(src){ loadVoiceBuffer(src).catch(function(){}); });
+  }
+  function playVoiceElement(src, token, btn, fail, isRetry){
+    var el = voiceEls[src];
+    if (!el){ el = new Audio(); el.preload = "auto"; el.src = src; voiceEls[src] = el; }
+    voiceElCurrent = el;
+    el.volume = 1;
+    var settled = false;
+    function ok(){
+      if (settled || token !== voiceToken) return;
+      settled = true;
+      if (btn){ btn.classList.remove("loading"); btn.classList.add("playing"); }
+      voiceLog(src, "element", true);
+    }
+    function bad(){
+      if (settled || token !== voiceToken) return;
+      settled = true;
+      if (!isRetry){
+        try { el.load(); } catch (e) {}
+        var retried = false;
+        var again = function(){
+          if (retried) return;
+          retried = true;
+          if (token === voiceToken) playVoiceElement(src, token, btn, fail, true);
+        };
+        el.addEventListener("canplay", again, {once:true});
+        setTimeout(again, 900);
+      } else fail();
+    }
+    el.onended = function(){
+      if (token === voiceToken){ clearVoiceBtn(); setMusicDuck(false); }
+    };
+    el.onerror = bad;
+    if (el.readyState >= 1){ try { el.currentTime = 0; } catch (e) {} }
+    var p;
+    try { p = el.play(); } catch (e) { bad(); return; }
+    if (p && p.then) p.then(ok, bad); else ok();
+  }
+  function playVoice(src, btn, onFail){
+    if (!src){ if (onFail) onFail(); return; }
+    var token = ++voiceToken;
+    stopCurrentVoice();
+    clearVoiceBtn();
+    voiceBtn = btn || null;
+    if (btn){ btn.classList.remove("playing"); btn.classList.add("loading"); }
+    setMusicDuck(true);
+    ensureAudio();
+    function fail(){
+      if (token !== voiceToken) return;
+      clearVoiceBtn();
+      setMusicDuck(false);
+      voiceLog(src, "none", false);
+      if (onFail) onFail();
+    }
+    if (!audioCtx || !window.fetch){
+      playVoiceElement(src, token, btn, fail, false);
+      return;
+    }
+    loadVoiceBuffer(src).then(function(buffer){
+      if (token !== voiceToken) return;
+      function start(){
+        if (token !== voiceToken) return;
+        try {
+          var source = audioCtx.createBufferSource();
+          source.buffer = buffer;
+          var gain = audioCtx.createGain();
+          gain.gain.value = 1;
+          source.connect(gain);
+          gain.connect(audioCtx.destination);
+          voiceSource = source;
+          source.onended = function(){
+            if (voiceSource === source) voiceSource = null;
+            if (token === voiceToken){ clearVoiceBtn(); setMusicDuck(false); }
+          };
+          source.start(0);
+          if (btn){ btn.classList.remove("loading"); btn.classList.add("playing"); }
+          voiceLog(src, "webaudio", true);
+        } catch (e) {
+          playVoiceElement(src, token, btn, fail, false);
+        }
+      }
+      if (audioCtx.state === "suspended"){
+        var resumed = audioCtx.resume();
+        if (resumed && resumed.then) resumed.then(start, function(){ playVoiceElement(src, token, btn, fail, false); });
+        else start();
+      } else start();
+    }).catch(function(){
+      if (token !== voiceToken) return;
+      playVoiceElement(src, token, btn, fail, false);
+    });
+  }
+
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.classList.toggle("off", !soundOn);
+    if (soundOn) bell([1318.5]);
+  });
+
+  /* Jingle Bells melody, music-box style: [midi note, beats] */
+  var MELODY = [
+    [76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],
+    [77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],
+    [76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],
+    [77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[79,1],[79,1],[77,1],[74,1],[72,4],
+    [0,2]
+  ];
+  var BEAT = 0.4; /* gentle tempo */
+  function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function scheduleMusic(){
+    if (!musicStarted) return;
+    while (nextNoteTime < audioCtx.currentTime + 0.6){
+      var note = MELODY[noteIdx % MELODY.length];
+      if (note[0] > 0){
+        var f = midiHz(note[0]);
+        tone(f, nextNoteTime, 0.055, 1.1, musicGain);          /* music-box main note */
+        tone(f * 3, nextNoteTime, 0.012, 0.5, musicGain);     /* sparkly overtone */
+        if (noteIdx % 4 === 0) tone(f / 2, nextNoteTime, 0.02, 1.4, musicGain, "triangle"); /* soft low note */
+      }
+      nextNoteTime += note[1] * BEAT;
+      noteIdx++;
+    }
+  }
+  function startMusic(){
+    if (!musicOn || musicStarted) return;
+    if (anyVideoPlaying()){ musicPausedByVideo = true; return; } /* video narration wins */
+    if (!ensureAudio()) return;
+    musicStarted = true;
+    noteIdx = 0;
+    nextNoteTime = audioCtx.currentTime + 0.15;
+    scheduleMusic();
+    musicTimer = setInterval(scheduleMusic, 250);
+    $("musicBtn").classList.add("playing");
+  }
+  function stopMusic(){
+    musicStarted = false;
+    if (musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+    $("musicBtn").classList.remove("playing");
+  }
+  function drawMusicBtn(){
+    var btn = $("musicBtn");
+    btn.classList.toggle("off", !musicOn);
+    btn.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    $("musicState").textContent = musicOn ? "ON" : "OFF";
+  }
+  $("musicBtn").addEventListener("click", function(){
+    musicOn = !musicOn;
+    drawMusicBtn();
+    if (musicOn) startMusic();
+    else { musicPausedByVideo = false; stopMusic(); }
+  });
+  drawMusicBtn();
+
+  /* ---------- helpers ---------- */
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function shuffledSteps(n){
+    var order, guard = 0;
+    do {
+      order = shuffle(Array.from({length:n}, function(_, i){ return i; }));
+      guard++;
+    } while (guard < 30 && order.every(function(v, i){ return v === i; }));
+    return order;
+  }
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function showReward(){
+    var r = REWARDS[rewardIdx % REWARDS.length];
+    rewardIdx++;
+    $("rewardUse").setAttribute("href", "#" + r.icon);
+    $("rewardPhrase").textContent = r.phrase;
+    var burst = $("burst");
+    burst.innerHTML = "";
+    var glyphs = ["★","❄","✦","●"];
+    var colors = ["#f2b705","#e23b35","#2e9e5b","#4db2ff","#ff8ac2"];
+    for (var i = 0; i < 16; i++){
+      var p = document.createElement("i");
+      var ang = (i / 16) * Math.PI * 2;
+      var dist = 110 + Math.random() * 90;
+      p.textContent = glyphs[i % glyphs.length];
+      p.style.color = colors[i % colors.length];
+      p.style.fontSize = (16 + Math.random() * 18) + "px";
+      p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      p.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+      burst.appendChild(p);
+    }
+    var box = $("reward");
+    box.classList.remove("show");
+    void box.offsetWidth;
+    box.classList.add("show");
+    bell([1318.5, 1568, 2093]);
+    setTimeout(function(){ box.classList.remove("show"); }, 1750);
+  }
+
+  function feedback(kind, icon, main, sub){
+    var f = $("feedback");
+    f.className = "feedback " + kind;
+    f.innerHTML = '<svg><use href="#' + icon + '"/></svg><div>' + esc(main) +
+      (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>";
+  }
+  function hideFeedback(){ $("feedback").className = "feedback hidden"; }
+
+  function updateTop(){
+    $("qCount").textContent = "Question " + (idx + 1) + " / " + QUESTIONS.length;
+    $("progressBar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    var stars = $("stars");
+    stars.innerHTML = "";
+    QUESTIONS.forEach(function(q, i){
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#i-star");
+      svg.appendChild(use);
+      if (scores[i] !== undefined && scores[i] >= q.max / 2) svg.setAttribute("class", "on");
+      stars.appendChild(svg);
+    });
+  }
+
+  function finishQuestion(points){
+    scores[idx] = points;
+    locked = true;
+    updateTop();
+    $("progressBar").style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    var next = $("nextBtn");
+    next.textContent = (idx === QUESTIONS.length - 1) ? "See my trophy! 看獎杯 ★" : "Next 下一題 →";
+    next.classList.remove("hidden");
+    next.focus({preventScroll:true});
+  }
+
+  /* ---------- render question ---------- */
+  function render(){
+    var q = QUESTIONS[idx];
+    attempts = 0; locked = false; placed = []; checksUsed = 0; picked = {};
+    $("reward").classList.remove("show");
+    hideFeedback();
+    $("nextBtn").classList.add("hidden");
+    updateTop();
+
+    if (q.img === "trio"){
+      $("qMedia").innerHTML =
+        '<div class="trio">' +
+        '<img src="assets/d97a968a1c.jpg" alt="裹毛毯的豬">' +
+        '<img src="assets/14ad54744d.jpg" alt="熱紅酒小孩版">' +
+        '<img src="assets/54349d069e.jpg" alt="聖誕披薩"></div>';
+    } else {
+      $("qMedia").innerHTML = '<img class="q-img" src="' + q.img + '" alt="' + esc(q.alt) + '">';
+    }
+    $("qTag").innerHTML = '<svg><use href="#' + q.icon + '"/></svg>' + esc(q.tag) + " " + esc(q.tagZh);
+    $("qText").textContent = q.q;
+    $("qZh").textContent = q.zh;
+    $("dishChip").innerHTML = q.dish
+      ? '<span class="dish-chip">' + esc(q.dish) + ' <span>' + esc(q.dishZh) + "</span></span>" : "";
+
+    if (q.type === "choice" || q.type === "listening") renderChoice(q);
+    else if (q.type === "ingredients") renderIngredients(q);
+    else renderOrder(q);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function renderChoice(q){
+    var body = $("qBody");
+    var listenHtml = "";
+    if (q.type === "listening"){
+      listenHtml = '<div class="listen-box">' +
+        '<button class="btn-listen" id="listenBtn" aria-label="播放英文聽力題目">' +
+        '<svg><use href="#i-sound"/></svg>Listen! 聽一聽</button>' +
+        '<p id="listenHint">Tap to listen again. 可以重複聽喔！</p></div>';
+    }
+    body.innerHTML = listenHtml + '<div class="options"></div>';
+    var box = body.querySelector(".options");
+    var letters = ["A","B","C"];
+    shuffle(q.options).forEach(function(opt, i){
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      var thumb = "";
+      if (opt.img) thumb = '<img class="thumb" src="' + opt.img + '" alt="">';
+      else if (opt.icon) thumb = '<svg class="thumb-icon"><use href="#' + opt.icon + '"/></svg>';
+      btn.innerHTML = '<span class="letter">' + letters[i] + '</span>' + thumb +
+        '<span>' + esc(opt.t) + '</span><span class="mark"></span>';
+      btn.addEventListener("click", function(){ pickChoice(q, opt, btn, box); });
+      box.appendChild(btn);
+    });
+    if (q.type === "listening"){
+      var listenFail = function(){
+        var hint = $("listenHint");
+        if (hint) hint.textContent = "聲音還沒準備好，再按一次 Listen！ Sound is loading — tap Listen again!";
+      };
+      $("listenBtn").addEventListener("click", function(){ playVoice(q.audio, $("listenBtn"), listenFail); });
+      /* try to play once on arrival; the big button always works on iPad */
+      setTimeout(function(){ if (!locked) playVoice(q.audio, $("listenBtn"), listenFail); }, 450);
+    }
+  }
+
+  function pickChoice(q, opt, btn, box){
+    if (locked || btn.disabled) return;
+    attempts++;
+    if (opt.ok){
+      btn.classList.add("correct");
+      btn.querySelector(".mark").textContent = "✓";
+      Array.prototype.forEach.call(box.children, function(b){ b.disabled = true; });
+      var points = attempts === 1 ? q.max : q.max / 2;
+      feedback("good", REWARDS[rewardIdx % REWARDS.length].icon,
+        q.explain + "  +" + points + " points!", q.explainZh);
+      showReward();
+      finishQuestion(points);
+    } else if (attempts === 1){
+      btn.classList.add("wrong", "shake");
+      btn.querySelector(".mark").textContent = "✕";
+      btn.disabled = true;
+      feedback("try", "i-snowman", "Try again! " + q.hint, "再想一想！" + q.hintZh);
+      bell([659.3]);
+      setTimeout(function(){ btn.classList.remove("shake"); }, 800);
+    } else {
+      btn.classList.add("wrong");
+      btn.querySelector(".mark").textContent = "✕";
+      Array.prototype.forEach.call(box.children, function(b, i){
+        b.disabled = true;
+      });
+      /* reveal the right one */
+      Array.prototype.forEach.call(box.children, function(b){
+        if (b.textContent.indexOf(q.options.filter(function(o){return o.ok;})[0].t) !== -1){
+          b.classList.add("correct");
+          b.querySelector(".mark").textContent = "✓";
+        }
+      });
+      feedback("try", "i-tree", "Good try! " + q.explain, "很好的嘗試！" + q.explainZh);
+      finishQuestion(0);
+    }
+  }
+
+  function renderIngredients(q){
+    var body = $("qBody");
+    body.innerHTML =
+      '<div class="recipe">' +
+        '<div class="recipe-head"><svg width="30" height="30"><use href="#i-ginger"/></svg>' +
+        '<b>Recipe 食譜</b><span>Tick all the food we need!</span>' +
+        '<span class="picked" id="pickedCount">Picked: 0 已選 0 個</span></div>' +
+        '<div class="ing-grid" id="ingGrid"></div>' +
+        '<div id="recipeAnswer"></div>' +
+      '</div>' +
+      '<div class="order-actions">' +
+        '<button class="btn-check" id="ingCheckBtn" disabled>Check! 確認</button>' +
+        '<button class="btn-clear" id="ingClearBtn">Clear 清除</button>' +
+      '</div>';
+
+    var grid = $("ingGrid");
+    shuffle(q.ingredients).forEach(function(ing){
+      var b = document.createElement("button");
+      b.className = "ing";
+      b.setAttribute("aria-pressed", "false");
+      var ingThumb = ing.img
+        ? '<img class="ing-img" src="' + ing.img + '" alt="">'
+        : '<svg><use href="#' + ing.icon + '"/></svg>';
+      b.innerHTML = '<span class="box"></span>' + ingThumb +
+        '<span>' + esc(ing.t) + '</span><span class="mark"></span>';
+      b.addEventListener("click", function(){
+        if (locked) return;
+        if (picked[ing.t]) delete picked[ing.t]; else picked[ing.t] = true;
+        var on = !!picked[ing.t];
+        b.classList.toggle("picked", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.querySelector(".box").textContent = on ? "✓" : "";
+        drawPickedCount();
+        if (on && soundOn && ensureAudio()) tone(1568, audioCtx.currentTime, 0.07, 0.35);
+      });
+      b._ing = ing;
+      grid.appendChild(b);
+    });
+    $("ingClearBtn").addEventListener("click", function(){
+      if (locked) return;
+      picked = {};
+      Array.prototype.forEach.call(grid.children, function(b){
+        b.classList.remove("picked");
+        b.setAttribute("aria-pressed", "false");
+        b.querySelector(".box").textContent = "";
+      });
+      drawPickedCount();
+    });
+    $("ingCheckBtn").addEventListener("click", function(){ checkIngredients(q, grid); });
+    drawPickedCount();
+  }
+
+  function drawPickedCount(){
+    var n = Object.keys(picked).length;
+    $("pickedCount").textContent = "Picked: " + n + " 已選 " + n + " 個";
+    $("ingCheckBtn").disabled = n === 0;
+  }
+
+  function checkIngredients(q, grid){
+    if (locked || Object.keys(picked).length === 0) return;
+    var need = q.ingredients.filter(function(i){ return i.ok; });
+    var right = 0, wrong = 0, pickedWine = false;
+    Array.prototype.forEach.call(grid.children, function(b){
+      var ing = b._ing, on = !!picked[ing.t];
+      b.disabled = true;
+      b.classList.remove("picked");
+      if (ing.ok && on){
+        right++;
+        b.classList.add("right");
+        b.querySelector(".box").textContent = "✓";
+        b.querySelector(".mark").textContent = "✓";
+      } else if (ing.ok && !on){
+        b.classList.add("missed");
+        b.querySelector(".box").textContent = "!";
+        b.querySelector(".mark").textContent = "need this!";
+      } else if (!ing.ok && on){
+        wrong++;
+        if (ing.t === "wine") pickedWine = true;
+        b.classList.add("bad");
+        b.querySelector(".box").textContent = "✓";
+        b.querySelector(".mark").textContent = "✕";
+      } else {
+        b.classList.add("dim");
+      }
+    });
+    $("ingCheckBtn").disabled = true;
+    $("ingClearBtn").disabled = true;
+
+    var points = Math.max(0, Math.round(q.max * (right - wrong) / need.length));
+    var perfect = (right === need.length && wrong === 0);
+
+    /* show the correct recipe list to learn from */
+    $("recipeAnswer").innerHTML =
+      '<div class="recipe-answer"><b>We need:</b> ' +
+      need.map(function(i){ return esc(i.t); }).join(", ") + "</div>";
+
+    if (perfect){
+      feedback("good", REWARDS[rewardIdx % REWARDS.length].icon,
+        q.explain + "  +" + points + " points!", q.explainZh);
+      showReward();
+    } else if (pickedWine){
+      feedback("try", "i-snowman",
+        "No alcohol! Wine is not for kids.  +" + points + " points!",
+        "沒有酒精！紅酒不是給小朋友的，我們用葡萄汁喔。" + q.explainZh);
+      bell([659.3, 587.3]);
+    } else if (points > 0){
+      feedback("try", "i-reindeer",
+        "Good try! You got " + right + " right. Look at the recipe!  +" + points + " points!",
+        "很好的嘗試！你勾對 " + right + " 個，看看食譜清單。" + q.explainZh);
+      bell([659.3, 587.3]);
+    } else {
+      feedback("try", "i-tree",
+        "Good try! Look at the recipe and learn!  +" + points + " points!",
+        "很好的嘗試！看看正確的食譜清單。" + q.explainZh);
+      bell([659.3]);
+    }
+    finishQuestion(points);
+  }
+
+  function renderOrder(q){
+    var body = $("qBody");
+    body.innerHTML =
+      '<p class="order-help">Tap the steps in order. 依順序點選，點錯了可以點回來。</p>' +
+      '<div class="slots" id="slots"></div>' +
+      '<div class="pool" id="pool"></div>' +
+      '<div class="order-actions">' +
+        '<button class="btn-check" id="checkBtn" disabled>Check! 檢查</button>' +
+        '<button class="btn-clear" id="clearBtn">Clear 清除</button>' +
+      '</div>';
+
+    var poolOrder = shuffledSteps(q.steps.length);
+    var pool = $("pool");
+    poolOrder.forEach(function(stepIdx){
+      var b = document.createElement("button");
+      b.className = "step-btn";
+      b.textContent = q.steps[stepIdx].t;
+      b.dataset.step = stepIdx;
+      b.addEventListener("click", function(){
+        if (locked || placed.indexOf(stepIdx) !== -1) return;
+        placed.push(stepIdx);
+        drawOrder(q);
+      });
+      pool.appendChild(b);
+    });
+    $("clearBtn").addEventListener("click", function(){
+      if (locked) return;
+      placed = [];
+      drawOrder(q);
+    });
+    $("checkBtn").addEventListener("click", function(){ checkOrder(q); });
+    drawOrder(q);
+  }
+
+  function drawOrder(q){
+    var slots = $("slots");
+    slots.innerHTML = "";
+    for (var i = 0; i < q.steps.length; i++){
+      var slot = document.createElement("button");
+      slot.className = "slot" + (placed[i] !== undefined ? " filled" : "");
+      if (placed[i] !== undefined){
+        var st = q.steps[placed[i]];
+        slot.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + esc(st.t) +
+          ' <span class="zh">' + esc(st.zh) + '</span></span><span class="take">✕</span>';
+        slot.setAttribute("aria-label", "拿回：" + st.t);
+        (function(pos){
+          slot.addEventListener("click", function(){
+            if (locked) return;
+            placed.splice(pos, 1);
+            drawOrder(q);
+          });
+        })(i);
+      } else {
+        slot.innerHTML = '<span class="num">' + (i + 1) + '</span><span style="color:var(--muted)">…</span>';
+        slot.disabled = true;
+      }
+      slots.appendChild(slot);
+    }
+    Array.prototype.forEach.call($("pool").children, function(b){
+      b.disabled = placed.indexOf(Number(b.dataset.step)) !== -1;
+    });
+    $("checkBtn").disabled = placed.length !== q.steps.length;
+  }
+
+  function checkOrder(q){
+    if (locked || placed.length !== q.steps.length) return;
+    checksUsed++;
+    var right = 0;
+    placed.forEach(function(stepIdx, pos){ if (stepIdx === pos) right++; });
+    var total = q.steps.length;
+
+    if (right === total){
+      feedback("good", REWARDS[rewardIdx % REWARDS.length].icon,
+        q.explain + "  +" + q.max + " points!", q.explainZh);
+      showReward();
+      finishQuestion(q.max);
+    } else if (checksUsed === 1){
+      feedback("try", "i-reindeer",
+        "Almost! " + right + " of " + total + " steps are right. Try again!",
+        "快對了！" + total + " 個步驟中有 " + right + " 個位置正確，再試一次！");
+      bell([659.3, 587.3]);
+      $("slots").classList.add("shake");
+      setTimeout(function(){ $("slots").classList.remove("shake"); }, 800);
+    } else {
+      var points = Math.round(q.max * right / total);
+      /* show the right order */
+      placed = q.steps.map(function(_, i){ return i; });
+      drawOrder(q);
+      if (right >= total - 1){
+        feedback("good", REWARDS[rewardIdx % REWARDS.length].icon,
+          "So close! " + q.explain + "  +" + points + " points!", q.explainZh);
+        showReward();
+      } else {
+        feedback("try", "i-tree",
+          "Good try! Look at the right order.  +" + points + " points!",
+          "很好的嘗試！看看正確順序。" + q.explainZh);
+      }
+      finishQuestion(points);
+    }
+  }
+
+  /* ---------- flashcards ---------- */
+  var FLASHCARDS = [
+    {t:"Pigs in a Blanket", zh:"裹毛毯的豬", img:"assets/d97a968a1c.jpg", audio:"assets/430c852939.mp3", ex:"Wrap the sausage. Bake it."},
+    {t:"Mulled Wine for Kids", zh:"熱紅酒（小孩版）", img:"assets/14ad54744d.jpg", audio:"assets/c8d1b65f0f.mp3", ex:"Warm it slowly. Do not boil."},
+    {t:"Christmas Pizza", zh:"聖誕披薩", img:"assets/54349d069e.jpg", audio:"assets/cbdc83d268.mp3", ex:"Put cheese on top. Bake it."},
+    {t:"sausages", zh:"小熱狗香腸", img:"assets/19b7eda7a8.jpg", audio:"assets/1da7b75a1e.mp3", ex:"Wrap the sausages."},
+    {t:"puff pastry", zh:"酥皮", img:"assets/811017e276.jpg", audio:"assets/0cf1f0eec1.mp3", ex:"Cut the puff pastry."},
+    {t:"egg", zh:"蛋", img:"assets/27d26b5e98.jpg", audio:"assets/a8fd7e8a9d.mp3", ex:"Put egg on top."},
+    {t:"black sesame", zh:"黑芝麻", img:"assets/916c16db02.jpg", audio:"assets/fdc9e1293c.mp3", ex:"Add black sesame."},
+    {t:"grape juice", zh:"葡萄汁", img:"assets/47cb285ed8.jpg", audio:"assets/72ff3e480c.mp3", ex:"Pour grape juice in a pot."},
+    {t:"orange", zh:"柳橙", img:"assets/e5dde22d72.jpg", audio:"assets/4c08c1d1ab.mp3", ex:"Put orange in the pot."},
+    {t:"cinnamon", zh:"肉桂", img:"assets/31ffde0496.jpg", audio:"assets/ab0f4bac20.mp3", ex:"Add cinnamon."},
+    {t:"cloves", zh:"丁香", img:"assets/06ffd2150d.jpg", audio:"assets/82d6e5ea82.mp3", ex:"Add cloves."},
+    {t:"bread", zh:"吐司", img:"assets/53080a15f1.jpg", audio:"assets/1a6185dc02.mp3", ex:"Cut the bread."},
+    {t:"tomato sauce", zh:"番茄醬", img:"assets/62aca268f9.jpg", audio:"assets/645589a6e4.mp3", ex:"Put tomato sauce on the bread."},
+    {t:"ham", zh:"火腿", img:"assets/115c448447.jpg", audio:"assets/f3516c9b44.mp3", ex:"Add ham."},
+    {t:"corn", zh:"玉米", img:"assets/b1aace95d4.jpg", audio:"assets/a9085d5d67.mp3", ex:"Add corn."},
+    {t:"pineapple", zh:"鳳梨", img:"assets/ef5f95691b.jpg", audio:"assets/689489d339.mp3", ex:"Add pineapple."},
+    {t:"cheese", zh:"起司", img:"assets/bf2d09d19f.jpg", audio:"assets/958c22b857.mp3", ex:"Put cheese on top."}
+  ];
+  var deck = FLASHCARDS.map(function(_, i){ return i; });
+  var flashIdx = 0, flashFlipped = false, flashSeen = {};
+
+  function flashMedia(card){
+    if (card.img) return '<img src="' + card.img + '" alt="' + esc(card.zh) + '">';
+    return '<svg class="big-icon"><use href="#' + card.icon + '"/></svg>';
+  }
+  function drawFlash(){
+    var card = FLASHCARDS[deck[flashIdx]];
+    flashFlipped = false;
+    $("flashVoiceHint").classList.add("hidden");
+    $("flashCard").classList.remove("flipped");
+    $("flashFront").innerHTML = flashMedia(card) +
+      '<span class="flash-word">' + esc(card.t) + '</span>' +
+      '<span class="flash-tap">Tap the card! 點我翻面看中文</span>';
+    $("flashBack").innerHTML = flashMedia(card) +
+      '<span class="flash-word">' + esc(card.t) + '</span>' +
+      '<span class="flash-zh">' + esc(card.zh) + '</span>' +
+      '<span class="flash-example">' + esc(card.ex) + '</span>' +
+      '<span class="flash-tap">Tap Listen to hear the word! 想聽英文，按 Listen 按鈕</span>';
+    $("flashCount").textContent = "Card " + (flashIdx + 1) + " / " + deck.length;
+    $("flashBar").style.width = ((flashIdx + 1) / deck.length * 100) + "%";
+    $("flashPrev").disabled = flashIdx === 0;
+    $("flashPrev").style.opacity = flashIdx === 0 ? .45 : 1;
+    $("flashNext").textContent = flashIdx === deck.length - 1 ? "Finish 完成 ✓" : "下一張 →";
+  }
+  function speakCard(){
+    var card = FLASHCARDS[deck[flashIdx]];
+    $("flashVoiceHint").classList.add("hidden");
+    /* this card's own recording — word only, no example, no Chinese */
+    playVoice(card.audio, $("flashSpeak"), function(){
+      var hint = $("flashVoiceHint");
+      hint.textContent = "聲音還沒準備好，再按一次 Listen！ Sound is loading — tap Listen again!";
+      hint.classList.remove("hidden");
+    });
+  }
+  function flipFlash(){
+    flashFlipped = !flashFlipped;
+    $("flashCard").classList.toggle("flipped", flashFlipped);
+    if (flashFlipped){
+      flashSeen[deck[flashIdx]] = true;
+      /* no autoplay — students tap Listen when they want to hear the word */
+      if (Object.keys(flashSeen).length >= deck.length){
+        $("flashDone").classList.remove("hidden");
+        bell([1046.5, 1318.5, 1568]);
+      }
+    }
+  }
+  function startFlash(shuffleDeck){
+    if (shuffleDeck) deck = shuffle(deck);
+    flashIdx = 0; flashSeen = {};
+    pauseAllVideos();
+    setStep(2);
+    $("flashDone").classList.add("hidden");
+    $("start").classList.add("hidden");
+    $("result").classList.add("hidden");
+    $("quiz").classList.add("hidden");
+    $("flash").classList.remove("hidden");
+    startMusic();
+    preloadVoices();
+    drawFlash();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  $("flashCard").addEventListener("click", flipFlash);
+  $("flashSpeak").addEventListener("click", function(){ speakCard(); });
+  $("flashPrev").addEventListener("click", function(){
+    if (flashIdx > 0){ stopVoice(); flashIdx--; drawFlash(); }
+  });
+  $("flashNext").addEventListener("click", function(){
+    stopVoice();
+    if (flashIdx < deck.length - 1){ flashIdx++; drawFlash(); }
+    else {
+      $("flashDone").classList.remove("hidden");
+      $("flashDone").scrollIntoView({behavior:"smooth", block:"center"});
+      bell([1046.5, 1318.5, 1568]);
+    }
+  });
+  $("flashShuffle").addEventListener("click", function(){ stopVoice(); startFlash(true); });
+  $("flashAgain").addEventListener("click", function(){ stopVoice(); startFlash(true); });
+  $("flashBtn").addEventListener("click", function(){ startFlash(false); });
+  $("flashToQuiz").addEventListener("click", function(){ stopVoice(); startQuiz(); });
+
+  /* ---------- flow ---------- */
+  $("nextBtn").addEventListener("click", function(){
+    if (idx < QUESTIONS.length - 1){
+      idx++;
+      render();
+    } else {
+      showResult();
+    }
+  });
+
+  function startQuiz(){
+    idx = 0; scores = []; rewardIdx = 0;
+    stopVoice();
+    pauseAllVideos();
+    setStep(3);
+    $("start").classList.add("hidden");
+    $("flash").classList.add("hidden");
+    $("result").classList.add("hidden");
+    $("quiz").classList.remove("hidden");
+    startMusic();
+    preloadVoices();
+    bell([1046.5, 1318.5]);
+    render();
+  }
+  $("startBtn").addEventListener("click", startQuiz);
+  $("againBtn").addEventListener("click", function(){
+    stopCamera();
+    stopVoice();
+    setStep(1);
+    $("result").classList.add("hidden");
+    $("start").classList.remove("hidden");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  function showResult(){
+    setStep(3, true);
+    $("quiz").classList.add("hidden");
+    $("result").classList.remove("hidden");
+    window.scrollTo({top:0, behavior:"smooth"});
+
+    var total = Math.round(scores.reduce(function(a, b){ return a + (b || 0); }, 0));
+    var tier = TIERS.filter(function(t){ return total >= t.min; })[0];
+    resultTotal = total; resultTier = tier;
+
+    var name = $("nameInput").value.trim();
+    resultName = name || "Super Star";
+    $("whoName").textContent = resultName;
+    $("pfName").textContent = resultName;
+    $("pfTier").textContent = "★ " + tier.en + " " + tier.zh + " · " + total + " / 100 ★";
+    /* reset photo area for a fresh result */
+    stopCamera();
+    $("photoResult").classList.add("hidden");
+    $("photoMsg").classList.add("hidden");
+    $("tierName").textContent = tier.en + " " + tier.zh;
+    $("cheer").innerHTML = esc(tier.cheer) + "<small>" + esc(tier.cheerZh) + "</small>";
+
+    var cert = $("cert");
+    cert.style.setProperty("--t1", tier.t1);
+    cert.style.setProperty("--t2", tier.t2);
+    $("woodGrain").classList.toggle("hidden", !tier.wood);
+    $("plasticShine").classList.toggle("hidden", !tier.plastic);
+
+    /* per-question review */
+    var labels = [
+      "What party is next week?",
+      "What foods will we make?",
+      "Listen! What food is it? 聽力題",
+      "Pigs in a Blanket — what do we need?",
+      "Mulled Wine for Kids — what do we need?",
+      "Christmas Pizza — what do we need?",
+      "Listen! What do we put on top? 聽力題",
+      "Pigs in a Blanket — steps",
+      "Mulled Wine for Kids — steps",
+      "Christmas Pizza — steps"
+    ];
+    var answers = [
+      "A Christmas party",
+      "Pigs in a Blanket, Mulled Wine for Kids, and Christmas Pizza",
+      "“Wrap the sausage. Put egg on top.” → Pigs in a Blanket",
+      "sausages, puff pastry, egg, and black sesame",
+      "grape juice, orange, cinnamon, and cloves",
+      "bread, tomato sauce, ham, corn, pineapple, and cheese",
+      "“Put cheese on top. Bake it.” → cheese",
+      "Cut → Wrap → Egg → Sesame → Bake",
+      "Grape juice → Orange, cinnamon, cloves → Warm slowly → Cup",
+      "Cut → Circle → Sauce → Ham, corn, pineapple → Cheese → Bake"
+    ];
+    $("review").innerHTML = QUESTIONS.map(function(q, i){
+      var got = scores[i] || 0;
+      var cls = got >= q.max ? "" : (got > 0 ? " part" : " zero");
+      return "<div><span class='rq" + cls + "'>Q" + (i + 1) + "</span><span>" + esc(labels[i]) +
+        "<small>" + esc(answers[i]) + "</small></span>" +
+        "<span class='pts'>" + got + " / " + q.max + "</span></div>";
+    }).join("");
+
+    /* count up + celebrate */
+    var num = $("scoreNum"), start = null;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1200, 1);
+      num.textContent = Math.round(total * p);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    bell([1046.5, 1318.5, 1568, 2093]);
+  }
+
+  /* ---------- 3 steps + embedded Xmas Party video ---------- */
+  var musicPausedByVideo = false;
+  function setStep(n, allDone){
+    [1, 2, 3].forEach(function(i){
+      var el = $("step" + i);
+      var done = allDone || i < n;
+      el.classList.toggle("done", !!done);
+      el.classList.toggle("current", i === n && !allDone);
+      el.querySelector(".n").textContent = done ? "✓" : String(i);
+      if (i === n && !allDone) el.setAttribute("aria-current", "step");
+      else el.removeAttribute("aria-current");
+    });
+  }
+  function videoEls(){ return [$("homeVideo"), $("rewatchVideo")]; }
+  function anyVideoPlaying(){
+    return videoEls().some(function(v){ return v && !v.paused && !v.ended; });
+  }
+  function pauseAllVideos(){
+    videoEls().forEach(function(v){ if (v && !v.paused) v.pause(); });
+  }
+  function onVideoPlay(){
+    stopVoice();
+    if (musicStarted){ stopMusic(); musicPausedByVideo = true; }
+  }
+  function onVideoPauseOrEnd(){
+    if (musicPausedByVideo && musicOn && !anyVideoPlaying()){
+      musicPausedByVideo = false;
+      startMusic();
+    }
+  }
+  videoEls().forEach(function(v){
+    if (!v) return;
+    v.addEventListener("play", onVideoPlay);
+    v.addEventListener("pause", onVideoPauseOrEnd);
+    v.addEventListener("ended", onVideoPauseOrEnd);
+  });
+  /* home video finished: cheer + invite to Step 2 (replay stays available) */
+  $("homeVideo").addEventListener("ended", function(){
+    var done = $("videoDone");
+    if (done.classList.contains("hidden")){
+      done.classList.remove("hidden");
+      bell([1046.5, 1318.5, 1568]);
+      done.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+  $("videoDoneBtn").addEventListener("click", function(){ startFlash(false); });
+
+  /* rewatch modal: keeps quiz/flashcard progress untouched */
+  function openRewatch(){
+    stopVoice();
+    $("videoModal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    var v = $("rewatchVideo");
+    if (v.ended) v.currentTime = 0;
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){}); /* student can tap play */
+  }
+  function closeRewatch(){
+    var v = $("rewatchVideo");
+    if (!v.paused) v.pause(); /* pause event resumes music if it was on */
+    $("videoModal").classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("[data-rewatch]").forEach(function(btn){
+    btn.addEventListener("click", openRewatch);
+  });
+  $("vmClose").addEventListener("click", closeRewatch);
+  $("videoModal").addEventListener("click", function(e){
+    if (e.target === this) closeRewatch();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !$("videoModal").classList.contains("hidden")) closeRewatch();
+  });
+  setStep(1);
+
+  /* ---------- certificate photo (iPad front camera / Mac webcam) ---------- */
+  function photoMessage(text){
+    var m = $("photoMsg");
+    if (!text){ m.classList.add("hidden"); m.textContent = ""; return; }
+    m.textContent = text;
+    m.classList.remove("hidden");
+  }
+  function stopCamera(){
+    if (camStream){
+      camStream.getTracks().forEach(function(t){ t.stop(); });
+      camStream = null;
+    }
+    var v = $("camVideo");
+    if (v) v.srcObject = null;
+    $("photoStage").classList.add("hidden");
+    $("photoControls").classList.add("hidden");
+  }
+  function startCamera(){
+    photoMessage("");
+    $("photoResult").classList.add("hidden");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      photoMessage("這個裝置或瀏覽器不支援開啟相機，沒關係！你可以按「下載獎狀圖片」，把獎狀存下來紀念喔。");
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    }).then(function(stream){
+      camStream = stream;
+      var v = $("camVideo");
+      v.srcObject = stream;
+      $("photoStage").classList.remove("hidden");
+      $("photoControls").classList.remove("hidden");
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
+      $("photoStage").scrollIntoView({behavior:"smooth", block:"center"});
+    }).catch(function(){
+      photoMessage("相機沒有開啟（可能是權限被拒絕）。沒關係！你可以按「下載獎狀圖片」，把獎狀存下來；想合影的話，請允許相機權限後再按一次「和獎狀合影」。");
+    });
+  }
+  $("photoBtn").addEventListener("click", startCamera);
+  $("camCloseBtn").addEventListener("click", stopCamera);
+  $("retakeBtn").addEventListener("click", function(){
+    $("photoResult").classList.add("hidden");
+    if (camStream){
+      $("photoStage").classList.remove("hidden");
+      $("photoControls").classList.remove("hidden");
+      $("photoStage").scrollIntoView({behavior:"smooth", block:"center"});
+    } else {
+      startCamera();
+    }
+  });
+
+  function roundRectPath(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawStar(ctx, cx, cy, r, color){
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++){
+      var ang = -Math.PI / 2 + i * Math.PI / 5;
+      var rad = i % 2 === 0 ? r : r * 0.45;
+      var x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  /* Christmas frame + name/tier/score banner, drawn over photo or certificate */
+  function drawCertFrame(ctx, W, H){
+    ctx.lineWidth = 22; ctx.strokeStyle = "#f2b705";
+    ctx.strokeRect(11, 11, W - 22, H - 22);
+    ctx.lineWidth = 7; ctx.strokeStyle = "#d92b2b";
+    ctx.strokeRect(30, 30, W - 60, H - 60);
+    /* garland dots along the top */
+    var colors = ["#ff4d4d", "#ffd34d", "#3ecf7f", "#4db2ff", "#ff8ac2"];
+    for (var i = 0; i < 15; i++){
+      ctx.beginPath();
+      ctx.arc(70 + i * (W - 140) / 14, 52, 11, 0, Math.PI * 2);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fill();
+    }
+    drawStar(ctx, 84, 108, 34, "#ffd34d");
+    drawStar(ctx, W - 84, 108, 34, "#ffd34d");
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    ctx.font = "800 64px 'Baloo 2','Noto Sans TC',sans-serif";
+    ctx.fillText("Merry Christmas!", W / 2, 122);
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    /* bottom banner */
+    var bw = W - 120, bh = 168, bx = 60, by = H - bh - 52;
+    roundRectPath(ctx, bx, by, bw, bh, 28);
+    ctx.fillStyle = "rgba(255,250,240,.95)";
+    ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = "#f2b705"; ctx.stroke();
+    ctx.fillStyle = "#b01e24";
+    ctx.font = "800 76px 'Baloo 2','Noto Sans TC',sans-serif";
+    ctx.fillText(resultName, W / 2, by + 76);
+    ctx.fillStyle = "#1e3d2a";
+    ctx.font = "800 46px 'Baloo 2','Noto Sans TC',sans-serif";
+    ctx.fillText("★ " + resultTier.en + " " + resultTier.zh + " · " + resultTotal + " / 100 ★", W / 2, by + 132);
+  }
+  function showPhotoResult(dataUrl, filename, hint){
+    $("photoImg").src = dataUrl;
+    var dl = $("photoDownload");
+    dl.href = dataUrl;
+    dl.setAttribute("download", filename);
+    $("photoHint").textContent = hint;
+    $("photoResult").classList.remove("hidden");
+    $("photoResult").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+
+  $("shutterBtn").addEventListener("click", function(){
+    var v = $("camVideo");
+    if (!camStream || !v.videoWidth){
+      photoMessage("相機還沒準備好，請等一下再按拍照喔。");
+      return;
+    }
+    var W = 1280, H = 960;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    /* cover-crop the camera image, mirrored like the preview */
+    var scale = Math.max(W / v.videoWidth, H / v.videoHeight);
+    var dw = v.videoWidth * scale, dh = v.videoHeight * scale;
+    ctx.save();
+    ctx.translate(W, 0); ctx.scale(-1, 1);
+    ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.restore();
+    drawCertFrame(ctx, W, H);
+    bell([1568, 2093]);
+    showPhotoResult(canvas.toDataURL("image/jpeg", 0.92), "xmas-party-trophy.jpg",
+      "拍好了！長按上面的照片，就可以儲存到 iPad 相簿；也可以按「下載照片」。");
+  });
+
+  /* standalone certificate image (fallback / download) */
+  $("certBtn").addEventListener("click", function(){
+    var W = 1280, H = 960;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#dff2ff");
+    grad.addColorStop(1, "#fff3d9");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    /* snow dots */
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    for (var i = 0; i < 90; i++){
+      ctx.beginPath();
+      ctx.arc(Math.random() * W, Math.random() * H, 3 + Math.random() * 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    /* trophy */
+    var tg = ctx.createLinearGradient(0, 250, 0, 620);
+    tg.addColorStop(0, resultTier.t1);
+    tg.addColorStop(1, resultTier.t2);
+    ctx.fillStyle = tg;
+    ctx.beginPath(); /* cup */
+    ctx.moveTo(490, 280); ctx.lineTo(790, 280); ctx.lineTo(775, 450);
+    ctx.quadraticCurveTo(765, 545, 640, 552);
+    ctx.quadraticCurveTo(515, 545, 505, 450);
+    ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 26; ctx.strokeStyle = resultTier.t2; /* handles */
+    ctx.beginPath(); ctx.arc(478, 368, 62, Math.PI * 0.55, Math.PI * 1.45); ctx.stroke();
+    ctx.beginPath(); ctx.arc(802, 368, 62, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+    drawStar(ctx, 640, 408, 72, "#ffffff");
+    ctx.fillStyle = tg;
+    ctx.fillRect(612, 552, 56, 62);
+    roundRectPath(ctx, 530, 614, 220, 40, 14); ctx.fill();
+    ctx.fillStyle = "#8a5a2b";
+    roundRectPath(ctx, 500, 654, 280, 58, 14); ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#177245";
+    ctx.font = "800 46px 'Baloo 2','Noto Sans TC',sans-serif";
+    ctx.fillText("Xmas Party Quiz", W / 2, 238);
+    drawCertFrame(ctx, W, H);
+    showPhotoResult(canvas.toDataURL("image/jpeg", 0.92), "xmas-party-certificate.jpg",
+      "這是你的獎狀圖片！長按上面的圖片儲存，或按「下載照片」。");
+  });
+})();
+</script>
+</body>
+</html>
